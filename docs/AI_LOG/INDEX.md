@@ -1,8 +1,8 @@
 # AI_LOG インデックス — 時間の家計簿
 
-**最終更新**: 2026-05-29 15:15
-**総セッション数**: 11
-**総 decision 数**: 28
+**最終更新**: 2026-05-29 15:26
+**総セッション数**: 12
+**総 decision 数**: 30
 
 > このフォルダは AI 主導の自走 / 後追いトレースを目的とする詳細ログ。
 > セッションごとに 1 ファイル、append-only、過去ファイルは削除・編集禁止。
@@ -14,6 +14,7 @@
 
 | ファイル | 実行日 | コマンド | 対象 | decision 範囲 | 状態 |
 |---|---|---|---|---|---|
+| [D20260529_012_feature_review.md](./D20260529_012_feature_review.md) | 2026-05-29 | /flow:feature | review | D20260529-029〜030 | 完了 |
 | [D20260529_011_feature_support.md](./D20260529_011_feature_support.md) | 2026-05-29 | /flow:feature | support | D20260529-028 | 完了 |
 | [D20260529_010_feature_time-entry.md](./D20260529_010_feature_time-entry.md) | 2026-05-29 | /flow:feature | time-entry | D20260529-027 | 完了 |
 | [D20260529_009_feature_activity.md](./D20260529_009_feature_activity.md) | 2026-05-29 | /flow:feature | activity | D20260529-026 | 完了 |
@@ -48,6 +49,7 @@
 | [論点-007] | SEC-005 レート制限/webhook Medium | D20260529_002 | D20260529-015 |
 
 | [論点-008] | 特商法 事業者情報の確定(legal) | D20260529_008 | D20260529-025 |
+| [論点-009] | 時間×ムード可視化の具体形(review) | D20260529_012 | D20260529-030 |
 
 ## Superseded chain(旧 Open → 新解決)
 

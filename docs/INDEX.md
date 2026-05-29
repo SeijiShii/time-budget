@@ -18,7 +18,7 @@
 | 3 | ❌ | [activity](./activity/) | 設計済 | ✅ | 0 | 0 | 0 | [INDEX](./activity/INDEX.md) |
 | 4 | ❌ | [time-entry](./time-entry/) | 設計済 | ✅ | 0 | 0 | 0 | [INDEX](./time-entry/INDEX.md) |
 | 4 | ❌ | [support](./support/) | 設計済 | ✅ | 0 | 0 | 0 | [INDEX](./support/INDEX.md) |
-| 5 | ❌ | [review](./review/) | 未着手 | ❌ | 0 | 0 | 0 | [INDEX](./review/INDEX.md) |
+| 5 | ❌ | [review](./review/) | 設計済 | ✅ | 0 | 0 | 0 | [INDEX](./review/INDEX.md) |
 
 ## 横断フォルダ
 | 優先度 | フォルダ | 状態 | 設計完了 | INDEX |
