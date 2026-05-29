@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+
+/*
+ * デザイントークン (docs/design/design-system.md)。
+ * 遊び心・元気・カラフル。ムードのマイナス側は責めない色(コーラル/ピンク)。
+ */
+@theme {
+  --color-primary: #6c5ce7;
+  --color-primary-soft: #e8e5fb;
+  --color-accent: #ffc53d;
+  --color-bg: #fffdf8;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f6f4ff;
+  --color-ink: #2d2a45;
+  --color-ink-muted: #8a86a8;
+  --color-line: #ece9f5;
+
+  /* mood (diverging, 責めない) */
+  --color-mood-very-good: #16c79a;
+  --color-mood-good: #7dd957;
+  --color-mood-normal: #ffc53d;
+  --color-mood-bad: #ff8a4c;
+  --color-mood-very-bad: #ff6fa5;
+
+  --color-success: #16c79a;
+  --color-warning: #ffb020;
+  --color-danger: #ff6b6b;
+
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 20px;
+
+  --font-sans: 'M PLUS Rounded 1c', system-ui, sans-serif;
+}
+
+:root {
+  /* mood 色を CSS 変数でも参照可能に(MOOD_COLOR_VAR と一致) */
+  --mood-very-good: var(--color-mood-very-good);
+  --mood-good: var(--color-mood-good);
+  --mood-normal: var(--color-mood-normal);
+  --mood-bad: var(--color-mood-bad);
+  --mood-very-bad: var(--color-mood-very-bad);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
