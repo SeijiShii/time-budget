@@ -61,8 +61,8 @@
 
 | 役割 | フォント | 備考 |
 |---|---|---|
-| 全般(JP + Latin) | **M PLUS Rounded 1c**(Google Fonts、無料) | 丸ゴシックで遊び心・親しみ。個性的・太め(concept §12.12) |
-| 数字(時間・集計) | M PLUS Rounded 1c / tabular-nums | 集計の桁揃え |
+| 全般(JP + Latin) | **Noto Sans JP**(Google Fonts、無料)+ system fallback | 標準的で安定した WEB 日本語フォント。M PLUS Rounded 1c はレンダリング不安定のため変更(claim C20260529-001)。遊び心は色・形・ムード表情で表現 |
+| 数字(時間・集計) | Noto Sans JP / tabular-nums | 集計の桁揃え |
 
 スケール(rem): `xs 0.75 / sm 0.875 / base 1 / lg 1.25 / xl 1.5 / 2xl 2 / 3xl 2.5`
 ウェイト: 本文 `500` / 見出し `700-800`(太めで元気)。行間: 本文 1.6 / 見出し 1.25。

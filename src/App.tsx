@@ -1,21 +1,27 @@
-import { NavLink, Route, Routes } from 'react-router-dom';
-import { Footer } from './components/Footer';
-import { PrivacyPage, TermsPage, CommercialTransactionsPage } from './features/legal/pages';
-import { HomePage } from './features/home/HomePage';
-import { ReviewPage } from './features/review/ReviewPage';
+import { NavLink, Route, Routes } from "react-router-dom";
+import { Footer } from "./components/Footer";
+import {
+  PrivacyPage,
+  TermsPage,
+  CommercialTransactionsPage,
+} from "./features/legal/pages";
+import { HomePage } from "./features/home/HomePage";
+import { ReviewPage } from "./features/review/ReviewPage";
 
 function TopNav() {
   const cls = ({ isActive }: { isActive: boolean }) =>
-    'rounded-full px-4 py-1.5 text-sm font-bold transition ' +
+    "rounded-full px-4 py-1.5 text-sm font-bold transition " +
     (isActive
-      ? 'bg-[var(--color-primary)] text-white'
-      : 'text-[var(--color-ink-muted)] hover:text-[var(--color-primary)]');
+      ? "bg-[var(--color-primary)] text-white"
+      : "text-[var(--color-ink-muted)] hover:text-[var(--color-primary)]");
   return (
     <header className="sticky top-0 z-10 flex items-center justify-between gap-2 bg-[var(--color-bg)]/90 px-4 py-3 backdrop-blur">
-      <span className="text-lg font-extrabold text-[var(--color-primary)]">時間の家計簿</span>
+      <span className="text-lg font-extrabold text-[var(--color-primary)]">
+        時間の家計簿
+      </span>
       <nav className="flex gap-1">
         <NavLink to="/" className={cls} end>
-          きろく
+          記録
         </NavLink>
         <NavLink to="/review" className={cls}>
           ふりかえり
@@ -35,8 +41,18 @@ export function App() {
           <Route path="/review" element={<ReviewPage />} />
           <Route path="/legal/privacy" element={<PrivacyPage />} />
           <Route path="/legal/terms" element={<TermsPage />} />
-          <Route path="/legal/specified-commercial-transactions" element={<CommercialTransactionsPage />} />
-          <Route path="*" element={<p className="py-16 text-center text-[var(--color-ink-muted)]">ページが見つかりません</p>} />
+          <Route
+            path="/legal/specified-commercial-transactions"
+            element={<CommercialTransactionsPage />}
+          />
+          <Route
+            path="*"
+            element={
+              <p className="py-16 text-center text-[var(--color-ink-muted)]">
+                ページが見つかりません
+              </p>
+            }
+          />
         </Routes>
       </main>
       <Footer />

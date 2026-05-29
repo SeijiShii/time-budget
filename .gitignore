@@ -21,3 +21,6 @@ playwright-report/
 .playwright/
 !.env.*.example
 .vercel
+*.tsbuildinfo
+src/**/*.js
+e2e/shots/

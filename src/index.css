@@ -30,7 +30,9 @@
   --radius: 14px;
   --radius-lg: 20px;
 
-  --font-sans: 'M PLUS Rounded 1c', system-ui, sans-serif;
+  --font-sans:
+    'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans',
+    'Yu Gothic', Meiryo, system-ui, sans-serif;
 }
 
 :root {

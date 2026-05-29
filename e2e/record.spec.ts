@@ -34,7 +34,7 @@ test('記録ジャーニー: 活動選択 → 提案ムードで記録 → 成�
 test('新規活動を追加して記録画面へ', async ({ page }) => {
   await mockApi(page, []);
   await page.goto('/');
-  await page.getByRole('textbox', { name: 'あたらしいやったこと', exact: true }).fill('瞑想');
+  await page.getByRole('textbox', { name: '新しいやったこと', exact: true }).fill('瞑想');
   await page.getByRole('button', { name: '追加' }).click();
   await expect(page.getByRole('heading', { name: '瞑想' })).toBeVisible();
 });

@@ -34,7 +34,7 @@ export function HomePage() {
     return (
       <div className="py-6">
         <button onClick={() => setSelected(null)} className="text-sm text-[var(--color-primary)]">
-          ← 活動をえらびなおす
+          ← やったことを選びなおす
         </button>
         <div className="mt-4">
           <EntryForm
@@ -63,10 +63,10 @@ export function HomePage() {
         </p>
       )}
 
-      <section className="mt-6" aria-label="やったことをえらぶ">
-        <h2 className="mb-3 text-sm font-bold text-[var(--color-ink-muted)]">やったことをえらぶ</h2>
+      <section className="mt-6" aria-label="やったことを選ぶ">
+        <h2 className="mb-3 text-sm font-bold text-[var(--color-ink-muted)]">やったことを選ぶ</h2>
         {isLoading ? (
-          <p className="text-sm text-[var(--color-ink-muted)]">よみこみ中…</p>
+          <p className="text-sm text-[var(--color-ink-muted)]">読み込み中…</p>
         ) : (
           <ul className="flex flex-wrap gap-2">
             {activities?.map((a) => (
@@ -87,14 +87,14 @@ export function HomePage() {
         )}
       </section>
 
-      <section className="mt-6" aria-label="あたらしいやったことを追加">
+      <section className="mt-6" aria-label="新しいやったことを追加">
         <div className="flex gap-2">
           <input
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleAdd()}
-            placeholder="あたらしいやったこと(例: ジョギング)"
-            aria-label="あたらしいやったこと"
+            placeholder="新しいやったこと(例: ジョギング)"
+            aria-label="新しいやったこと"
             maxLength={100}
             className="flex-1 rounded-[var(--radius)] border border-[var(--color-line)] px-3 py-2"
           />

@@ -63,7 +63,7 @@ describe('HomePage record flow', () => {
     createActivity.mockResolvedValue(activity({ id: 'a2', name: '瞑想', avgMood: 'normal' }));
     renderHome();
 
-    await userEvent.type(await screen.findByLabelText('あたらしいやったこと'), '瞑想');
+    await userEvent.type(await screen.findByLabelText('新しいやったこと'), '瞑想');
     await userEvent.click(screen.getByRole('button', { name: '追加' }));
 
     expect(await screen.findByRole('heading', { name: '瞑想' })).toBeInTheDocument();
