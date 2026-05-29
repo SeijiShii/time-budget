@@ -1,0 +1,48 @@
+# AI_LOG インデックス — 時間の家計簿
+
+**最終更新**: 2026-05-29 13:30
+**総セッション数**: 1
+**総 decision 数**: 9
+
+> このフォルダは AI 主導の自走 / 後追いトレースを目的とする詳細ログ。
+> セッションごとに 1 ファイル、append-only、過去ファイルは削除・編集禁止。
+> 人間向けサマリは `../concept.md` §7 決定事項ログ を参照。
+
+<!-- auto-generated-start -->
+
+## セッション一覧(新しい順)
+
+| ファイル | 実行日 | コマンド | 対象 | decision 範囲 | 状態 |
+|---|---|---|---|---|---|
+| [D20260529_001_concept_initial.md](./D20260529_001_concept_initial.md) | 2026-05-29 | /flow:concept | initial | D20260529-001〜009 | 完了 |
+
+## decision_id 索引(grep 用、新しい順)
+
+| ID | command | phase | chosen (短縮) | type | ファイル |
+|---|---|---|---|---|---|
+| D20260529-009 | /flow:concept | Git | time-badget repo | explicit-choice | D20260529_001_concept_initial.md |
+| D20260529-008 | /flow:concept | 論点抽出 | (open) ムード平均 | open | D20260529_001_concept_initial.md |
+| D20260529-007 | /flow:concept | Q12.12 | 遊び心・元気・カラフル | explicit-choice | D20260529_001_concept_initial.md |
+| D20260529-006 | /flow:concept | Q12.6 | Vercel Web Analytics | auto-recommended | D20260529_001_concept_initial.md |
+| D20260529-005 | /flow:concept | Q12.5 | AI 使わない | auto-recommended | D20260529_001_concept_initial.md |
+| D20260529-004 | /flow:concept | 収益 | tip-jar | auto-recommended | D20260529_001_concept_initial.md |
+| D20260529-003 | /flow:concept | Q12.7 | Clerk 段階認証 | auto-recommended | D20260529_001_concept_initial.md |
+| D20260529-002 | /flow:concept | Q10-11 | Vite+React スタック | auto-recommended | D20260529_001_concept_initial.md |
+| D20260529-001 | /flow:concept | Q1 | 時間の家計簿 | auto-recommended | D20260529_001_concept_initial.md |
+
+## Open 論点(chosen_type=open、全期間横断)
+
+| ID | 論点タイトル | 採番セッション | 関連 decision |
+|---|---|---|---|
+| D20260529-008 | ムード5段階の数値マッピングと平均の見せ方([論点-001]) | D20260529_001 | — |
+
+## Superseded chain(旧 Open → 新解決)
+
+| 旧 ID | 新 ID | 解決日 | 解決セッション |
+|---|---|---|---|
+| (なし) | | | |
+
+<!-- auto-generated-end -->
+
+<!-- user-edit-start -->
+<!-- user-edit-end -->
