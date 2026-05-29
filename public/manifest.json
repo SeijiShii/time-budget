@@ -1,0 +1,17 @@
+{
+  "name": "時間の家計簿",
+  "short_name": "時間の家計簿",
+  "description": "やったことと気分を記録して、時間の使い方を振り返るアプリ。良い時間も残念な時間も、淡々と。",
+  "lang": "ja",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#6C5CE7",
+  "background_color": "#FFFDF8",
+  "icons": [
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" },
+    { "src": "/icon-maskable-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+  ]
+}

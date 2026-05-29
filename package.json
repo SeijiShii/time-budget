@@ -10,6 +10,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "gen:favicon": "node scripts/gen-favicon.mjs",
     "e2e": "playwright test",
     "db:migrate": "bash scripts/with-env.sh npx drizzle-kit migrate",
     "db:generate": "npx drizzle-kit generate",

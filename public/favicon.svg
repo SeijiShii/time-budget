@@ -1,0 +1,22 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="時間の家計簿">
+  <!-- design-system §7 ブランドマーク: 時計 + 家計簿(時間配分の扇形) / violet #6C5CE7 + amber #FFC53D -->
+  <rect width="512" height="512" rx="112" fill="#6C5CE7"/>
+  <!-- 文字盤 -->
+  <circle cx="256" cy="256" r="156" fill="#FFFDF8"/>
+  <!-- 時間配分の扇形 (12時→3時方向、家計簿の「割り当て」メタファ) -->
+  <path d="M256 256 L256 100 A156 156 0 0 1 412 256 Z" fill="#FFC53D"/>
+  <!-- 時刻の刻み (12/3/6/9) -->
+  <g fill="#6C5CE7">
+    <rect x="248" y="120" width="16" height="34" rx="8"/>
+    <rect x="358" y="248" width="34" height="16" rx="8"/>
+    <rect x="248" y="358" width="16" height="34" rx="8"/>
+    <rect x="120" y="248" width="34" height="16" rx="8"/>
+  </g>
+  <!-- 時計の針 (短針=上, 長針=右下) -->
+  <g stroke="#2D2A45" stroke-linecap="round" fill="none">
+    <line x1="256" y1="256" x2="256" y2="168" stroke-width="24"/>
+    <line x1="256" y1="256" x2="332" y2="312" stroke-width="20"/>
+  </g>
+  <!-- 中心 -->
+  <circle cx="256" cy="256" r="20" fill="#FFC53D" stroke="#2D2A45" stroke-width="8"/>
+</svg>
