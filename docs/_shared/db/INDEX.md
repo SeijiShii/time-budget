@@ -11,7 +11,9 @@ DB スキーマ・マイグレーション(activities / time_entries、Drizzle)
 ## ファイル一覧(番号順)
 | 番号 | ファイル | 種別 | 状態 | 最終更新 | 短い説明 |
 |---|---|---|---|---|---|
-| (まだ設計文書なし。`/flow:feature _shared/db` で生成) | | | | | |
+| 001 | 001__shared_db_SPEC.md | SPEC | 設計済 | 2026-05-29 | DB スキーマ |
+| 002 | 002__shared_db_PLAN.md | PLAN | 設計済 | 2026-05-29 | 実装計画 |
+| 003 | 003__shared_db_UNIT_TEST.md | UNIT_TEST | 設計済 | 2026-05-29 | 単体テスト計画 |
 
 ## サブフォルダ(改修・バグ修正・クレーム判定履歴)
 | パス | 種別 | issue/slug | 状態 | 概要 | INDEX |
@@ -22,7 +24,7 @@ DB スキーマ・マイグレーション(activities / time_entries、Drizzle)
 - 親 concept: `../concept.md` §1.3.2 _shared/db 行
 
 ## 機能性質タグ
-- (未確定。`/flow:feature` 実行時に決定)
+- cross-cutting, auth-required(全行 user_id)
 
 <!-- auto-generated-end -->
 

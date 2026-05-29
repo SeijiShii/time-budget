@@ -15,3 +15,4 @@ npm-debug.log*
 # misc
 coverage/
 .flow-loop-active
+.flow-needs-compact
