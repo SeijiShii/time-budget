@@ -138,6 +138,17 @@ db/                    # Drizzle schema + migrations(§1.3.2 _shared/db に対�
 | スケール上限 | 個人ツール想定、低同時利用。Neon Free(0.5GB)で長期運用可能 | データ規模が小さい |
 | プライバシー | 記録は本人限定、第三者提供なし。フィードバック/分析送信前に PII scrub | charter §2.2 / wants アンチパターン |
 
+<!-- auto-generated-start -->
+### 3.X セキュリティ要件 (auto-added by /flow:secure 2026-05-29)
+
+- **認可 (O23 / SEC-001)**: 全 API endpoint(`/api/activities`, `/api/entries`, `/api/review`, `/api/support/*`)で Clerk userId による所有者チェック必須。Neon クエリは常に `WHERE user_id = :clerkUserId`。他ユーザーの記録は一切返さない。
+- **入力検証 (O24 / SEC-002)**: 全 API 入力を Zod スキーマで検証。活動名は長さ制限 + 表示時エスケープ(`dangerouslySetInnerHTML` 禁止)。duration_min は 15 の倍数 + 範囲制限。mood は enum 値のみ許可。
+- **PII ログ漏洩 (O26 / SEC-003、legal_required)**: Sentry `beforeSend` で email / userId / 活動名(自由記述で PII を含みうる)をマスク。ログ・アナリティクスに PII を入れない。エラーメッセージに DB 内容を含めない。Vercel Web Analytics は cookieless(個人特定 ID 不使用)。
+- **秘密情報 (O25 / SEC-004)**: `VITE_` プレフィックスには公開可能キー(Clerk/Stripe Publishable)のみ。Secret Key はサーバー(Vercel Functions)側 env のみ。`.env*` は `.gitignore` 済み。release 前にビルド成果物の secret grep を実施。
+- **レート制限 / webhook (O27 / SEC-005)**: Stripe Webhook は署名検証必須。checkout 作成は認証ユーザーのみ。公開エンドポイントは最小限に絞る。
+<!-- auto-generated-end -->
+
+
 ## 4. 全体アーキテクチャ
 
 ```
@@ -365,6 +376,49 @@ db/                    # Drizzle schema + migrations(§1.3.2 _shared/db に対�
 - **推奨**: release Phase 直前(§3.2)で確定。検証は `*.vercel.app`。
 - **判断期限**: release 前
 - **担当**: 本人
+
+### [論点-003] [SEC-001] 認可漏れ(owner-check): High
+- **status**: `accepted-as-requirement`
+- **status 履歴**: 2026-05-29 secure --scope=concept で検出 → accepted-as-requirement(§3.X NFR に追記)
+- **影響範囲**: §3 NFR, _shared/auth, activity, time-entry, review, support
+- **観点 ID**: O23_authorization_check / **severity**: High
+- **検出根拠**: §3 NFR に「本人のみ参照可」明示あり=部分対応、全 API の owner-check 詳細は feature 設計時
+- **推奨**: 案 A 採用(全 API で Clerk userId 所有者チェック)。feature SPEC に展開。
+- **L1 レポート**: `./SECURITY_REVIEW_20260529.md#sec-001`
+
+### [論点-004] [SEC-002] 入力検証(Zod): High
+- **status**: `accepted-as-requirement`
+- **status 履歴**: 2026-05-29 secure --scope=concept → accepted-as-requirement(§3.X NFR)
+- **影響範囲**: §3 NFR, 全 API
+- **観点 ID**: O24_input_validation / **severity**: High
+- **検出根拠**: concept に入力検証スキーマ未明示
+- **推奨**: 案 A 採用(全 API 入力を Zod 検証、活動名エスケープ、duration 15 分倍数)。
+- **L1 レポート**: `./SECURITY_REVIEW_20260529.md#sec-002`
+
+### [論点-005] [SEC-003] PII ログ漏洩(Sentry beforeSend): High(legal_required)
+- **status**: `accepted-as-requirement`
+- **status 履歴**: 2026-05-29 secure --scope=concept → accepted-as-requirement(§3.X NFR、法令必須)
+- **影響範囲**: §3 NFR, §9, 監視基盤
+- **観点 ID**: O26_pii_logging / **severity**: High / **legal_required**: true
+- **検出根拠**: §3 に PII scrub 言及=部分対応、Sentry beforeSend マスク機構が未詳細
+- **推奨**: 案 A 採用(Sentry beforeSend で email/userId/活動名マスク、ログ・analytics に PII 不混入)。
+- **L1 レポート**: `./SECURITY_REVIEW_20260529.md#sec-003`
+
+### [論点-006] [SEC-004] 秘密情報(VITE_ プレフィックス): Medium
+- **status**: `open`
+- **影響範囲**: §3 NFR, §4.5
+- **観点 ID**: O25_secrets_management / **severity**: Medium
+- **検出根拠**: 概ね対応済(.gitignore / .env 規約)。残課題は VITE_ に Secret Key を置かない徹底。
+- **推奨**: §3.X NFR に明記済。release 前にビルド成果物 secret grep。
+- **L1 レポート**: `./SECURITY_REVIEW_20260529.md#sec-004`
+
+### [論点-007] [SEC-005] レート制限 / webhook 署名検証: Medium
+- **status**: `open`
+- **影響範囲**: §3 NFR, support
+- **観点 ID**: O27_rate_limit_scope / **severity**: Medium
+- **検出根拠**: 公開エンドポイント(checkout / webhook)のレート制限・署名検証が未設計
+- **推奨**: Stripe Webhook 署名検証必須、checkout は認証ユーザーのみ。実装フェーズで判断。
+- **L1 レポート**: `./SECURITY_REVIEW_20260529.md#sec-005`
 
 ## 9. 法務・コンプライアンス書類
 
