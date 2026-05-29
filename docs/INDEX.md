@@ -25,7 +25,7 @@
 |---|---|---|---|---|
 | 1 | [_shared/db](./_shared/db/) | 設計済 | ✅ | [INDEX](./_shared/db/INDEX.md) |
 | 1 | [_shared/types](./_shared/types/) | 設計済 | ✅ | [INDEX](./_shared/types/INDEX.md) |
-| 2 | [_shared/auth](./_shared/auth/) | 未着手 | ❌ | [INDEX](./_shared/auth/INDEX.md) |
+| 2 | [_shared/auth](./_shared/auth/) | 設計済 | ✅ | [INDEX](./_shared/auth/INDEX.md) |
 
 ## 見積もり
 | ファイル | 種別 | 最終更新 |
