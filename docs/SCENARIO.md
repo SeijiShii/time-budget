@@ -63,14 +63,14 @@
 ## 5. 現在地カーソル
 
 <!-- AUTO-GENERATED:BEGIN scenario-cursor -->
-- 現在フェーズ: Phase 3 (実装) 進行中
-- 進行中ターゲット: 基盤コア実装済 (_shared/types, _shared/db) / 次は _shared/auth → API/UI
-- 最終更新セッション: D20260529_014_tdd_foundations
-- 最終更新時刻: 2026-05-29 15:55
-- 完了フェーズ: [Phase 1 概念設計, Phase 1.5 デザインSoT, Phase 2 機能設計 (全8設計+spec-review)]
-- 実装済: _shared/types, _shared/db (pglite で 28 tests green), time-entry Phase1 (timeCalc)
-- 残実装: _shared/auth(Clerk), legal/activity/time-entry/support/review の API+React UI, Stripe, E2E, design 適用
-- 次の推奨コマンド: /flow:tdd 継続 (auth → 各機能 API/UI) → /flow:e2e → /flow:release
+- 現在フェーズ: Phase 3 実装 完了 → Phase 4 公開準備へ
+- 実装済 (75 unit/integration + 6 E2E green / vite build green / design 視覚レビュー PASS):
+  全機能 service 層 + UI (home記録フロー/review/legal/mood) + API handlers + Clerk/guest/Stripe 配線 + CI/dependabot/vercel.json
+- 監査: SECURITY_DEPS(dev/build のみ、Critical/High runtime 露出なし、dependabot 追従)
+- 最終更新セッション: D20260529_015_tdd_impl_e2e
+- 完了フェーズ: [Phase 1, 1.5, 2, 3 実装+E2E+デザインレビュー]
+- 次の推奨: P4.45 Wording (UI コピー校正、Class C 人間) → P4.7 Release (実キー Clerk/Neon/Stripe = Class C + デプロイ = Class B)
+- 残 Class C/B: wording / release(実キー+デプロイ)/ promote(告知、公開後)
 <!-- AUTO-GENERATED:END scenario-cursor -->
 
 ## 6. 変更履歴
