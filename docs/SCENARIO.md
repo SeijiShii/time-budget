@@ -63,12 +63,14 @@
 ## 5. 現在地カーソル
 
 <!-- AUTO-GENERATED:BEGIN scenario-cursor -->
-- 現在フェーズ: Phase 2 (機能設計) へ移行中
-- 進行中ターゲット: (未着手) 次は _shared/db
-- 最終更新セッション: D20260529_004_design_system
-- 最終更新時刻: 2026-05-29 14:06
-- 完了フェーズ: [Phase 1 概念設計, Phase 1.5 デザインSoT]
-- 次の推奨コマンド: /flow:feature (concept §1.3 優先度順: _shared/db → _shared/types → _shared/auth → legal → activity → time-entry → support → review)
+- 現在フェーズ: Phase 3 (実装) 進行中
+- 進行中ターゲット: 基盤コア実装済 (_shared/types, _shared/db) / 次は _shared/auth → API/UI
+- 最終更新セッション: D20260529_014_tdd_foundations
+- 最終更新時刻: 2026-05-29 15:55
+- 完了フェーズ: [Phase 1 概念設計, Phase 1.5 デザインSoT, Phase 2 機能設計 (全8設計+spec-review)]
+- 実装済: _shared/types, _shared/db (pglite で 28 tests green), time-entry Phase1 (timeCalc)
+- 残実装: _shared/auth(Clerk), legal/activity/time-entry/support/review の API+React UI, Stripe, E2E, design 適用
+- 次の推奨コマンド: /flow:tdd 継続 (auth → 各機能 API/UI) → /flow:e2e → /flow:release
 <!-- AUTO-GENERATED:END scenario-cursor -->
 
 ## 6. 変更履歴

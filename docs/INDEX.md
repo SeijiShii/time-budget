@@ -23,8 +23,8 @@
 ## 横断フォルダ
 | 優先度 | フォルダ | 状態 | 設計完了 | INDEX |
 |---|---|---|---|---|
-| 1 | [_shared/db](./_shared/db/) | 設計済 | ✅ | [INDEX](./_shared/db/INDEX.md) |
-| 1 | [_shared/types](./_shared/types/) | 設計済 | ✅ | [INDEX](./_shared/types/INDEX.md) |
+| 1 | [_shared/db](./_shared/db/) | 実装完了 | ✅ | [INDEX](./_shared/db/INDEX.md) |
+| 1 | [_shared/types](./_shared/types/) | 実装完了 | ✅ | [INDEX](./_shared/types/INDEX.md) |
 | 2 | [_shared/auth](./_shared/auth/) | 設計済 | ✅ | [INDEX](./_shared/auth/INDEX.md) |
 
 ## 見積もり
