@@ -20,3 +20,4 @@ test-results/
 playwright-report/
 .playwright/
 !.env.*.example
+.vercel

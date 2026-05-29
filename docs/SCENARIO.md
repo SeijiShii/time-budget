@@ -63,14 +63,16 @@
 ## 5. 現在地カーソル
 
 <!-- AUTO-GENERATED:BEGIN scenario-cursor -->
-- 現在フェーズ: Phase 3 実装 完了 → Phase 4 公開準備へ
-- 実装済 (75 unit/integration + 6 E2E green / vite build green / design 視覚レビュー PASS):
-  全機能 service 層 + UI (home記録フロー/review/legal/mood) + API handlers + Clerk/guest/Stripe 配線 + CI/dependabot/vercel.json
-- 監査: SECURITY_DEPS(dev/build のみ、Critical/High runtime 露出なし、dependabot 追従)
-- 最終更新セッション: D20260529_015_tdd_impl_e2e
-- 完了フェーズ: [Phase 1, 1.5, 2, 3 実装+E2E+デザインレビュー]
-- 次の推奨: P4.45 Wording (UI コピー校正、Class C 人間) → P4.7 Release (実キー Clerk/Neon/Stripe = Class C + デプロイ = Class B)
-- 残 Class C/B: wording / release(実キー+デプロイ)/ promote(告知、公開後)
+- 現在フェーズ: Phase 4 公開準備 → 初回デプロイ完了(test モード)
+- 公開 URL: https://time-budget-two.vercel.app (production, test モード, 実課金なし)
+- 検証済: 本番スモーク green(O51 関数起動 / O22 guest 認証 / POST→GET 本番 Neon 往復)
+- 最終更新セッション: D20260529_016_release
+- 完了フェーズ: [Phase 1,1.5,2,3 + 初回 deploy(test)]
+- 残 (Class C/B, user 必要):
+  1. ドメイン/サブドメ決定 (§3.2, Clerk production は本番ドメイン要 CF-005)
+  2. live 化: Stripe live + Clerk production + 実課金疎通 (B-4)
+  3. promote 告知文生成 (告知 URL=サブドメ確定後, CF-008)
+- 次の推奨: ドメイン決定 → /flow:release で live 化 → /flow:promote
 <!-- AUTO-GENERATED:END scenario-cursor -->
 
 ## 6. 変更履歴
