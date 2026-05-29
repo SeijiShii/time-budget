@@ -63,12 +63,12 @@
 ## 5. 現在地カーソル
 
 <!-- AUTO-GENERATED:BEGIN scenario-cursor -->
-- 現在フェーズ: Phase 1 (概念設計)
-- 進行中ターゲット: concept (初版生成完了)
-- 最終更新セッション: D20260529_001_concept_initial
-- 最終更新時刻: 2026-05-29 13:30
-- 完了フェーズ: []
-- 次の推奨コマンド: /flow:secure --phase=design --scope=concept → /flow:estimate (Phase 1 完了ゲート) → /flow:design (Phase 1.5)
+- 現在フェーズ: Phase 2 (機能設計) へ移行中
+- 進行中ターゲット: (未着手) 次は _shared/db
+- 最終更新セッション: D20260529_004_design_system
+- 最終更新時刻: 2026-05-29 14:06
+- 完了フェーズ: [Phase 1 概念設計, Phase 1.5 デザインSoT]
+- 次の推奨コマンド: /flow:feature (concept §1.3 優先度順: _shared/db → _shared/types → _shared/auth → legal → activity → time-entry → support → review)
 <!-- AUTO-GENERATED:END scenario-cursor -->
 
 ## 6. 変更履歴
