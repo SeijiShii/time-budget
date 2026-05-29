@@ -24,7 +24,7 @@ test('ふりかえり: サマリ + 活動別バー', async ({ page }) => {
 test('ふりかえり: 記録ゼロで空状態', async ({ page }) => {
   await mockReview(page, { overall: { totalMin: 0, avgMoodValue: 0, avgMood: 'normal', entryCount: 0 }, perActivity: [] });
   await page.goto('/review');
-  await expect(page.getByText(/この期間の記録はまだありません/)).toBeVisible();
+  await expect(page.getByText(/この期間の記録はありません/)).toBeVisible();
 });
 
 test('法務ページ: フッタ導線(O55)から到達', async ({ page }) => {

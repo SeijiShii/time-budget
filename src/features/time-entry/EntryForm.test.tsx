@@ -31,7 +31,7 @@ describe('EntryForm', () => {
     render(<EntryForm activityName="x" defaultDate="2026-05-01" onSubmit={onSubmit} />);
     await userEvent.type(screen.getByLabelText('開始'), '10:00');
     await userEvent.type(screen.getByLabelText('終了'), '09:00');
-    expect(screen.getByText('終了は開始より後にしてね')).toBeInTheDocument();
+    expect(screen.getByText('終了は開始より後に')).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: /記録する/ }));
     expect(onSubmit).not.toHaveBeenCalled();
   });

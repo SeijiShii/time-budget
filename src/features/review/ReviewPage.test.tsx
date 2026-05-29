@@ -39,6 +39,6 @@ describe('ReviewPage', () => {
   it('記録ゼロで空状態', async () => {
     getReview.mockResolvedValue({ overall: { totalMin: 0, avgMoodValue: 0, avgMood: 'normal', entryCount: 0 }, perActivity: [] });
     renderReview();
-    expect(await screen.findByText(/この期間の記録はまだありません/)).toBeInTheDocument();
+    expect(await screen.findByText(/この期間の記録はありません/)).toBeInTheDocument();
   });
 });

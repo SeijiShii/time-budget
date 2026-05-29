@@ -22,7 +22,7 @@ test('記録ジャーニー: 活動選択 → 提案ムードで記録 → 成�
   await page.goto('/');
 
   // O41 入口リード文
-  await expect(page.getByText('やったことと気分を、記録しよう')).toBeVisible();
+  await expect(page.getByText('やったことを記録しよう')).toBeVisible();
 
   await page.getByRole('button', { name: /ジョギング/ }).click();
   // EntryForm 提案ムード good prefill
@@ -45,5 +45,5 @@ test('終了<開始 でエラー、記録ボタン無効', async ({ page }) => {
   await page.getByRole('button', { name: /ジョギング/ }).click();
   await page.getByLabel('開始').fill('10:00');
   await page.getByLabel('終了').fill('09:00');
-  await expect(page.getByText('終了は開始より後にしてね')).toBeVisible();
+  await expect(page.getByText('終了は開始より後に')).toBeVisible();
 });

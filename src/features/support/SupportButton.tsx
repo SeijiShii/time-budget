@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { api, ApiError } from "@/lib/api";
+import { api } from "@/lib/api";
 
 /**
  * 作者を支援(tip-jar、support/001_SPEC §1.1 導線)。
  * O43: 金額 + 対価を CTA 前に明示。押し付けない控えめな配置。
- * Stripe / サインイン UI は後続のため、ゲストでの 401 はやさしく案内。
+ * ゲストでも支援可(サインイン不要、領収メールは Stripe Checkout が収集)。返金不可を明示。
  */
 export function SupportButton() {
   const [note, setNote] = useState<string | null>(null);
@@ -14,14 +14,8 @@ export function SupportButton() {
     onSuccess: ({ url }) => {
       window.location.href = url;
     },
-    onError: (e) => {
-      if (e instanceof ApiError && e.status === 401) {
-        setNote(
-          "支援にはサインインが必要です(準備中です。もう少しお待ちください)",
-        );
-      } else {
-        setNote("うまくいきませんでした。時間をおいて試してね");
-      }
+    onError: () => {
+      setNote("うまくいきませんでした。時間をおいて試してね");
     },
   });
 
@@ -34,6 +28,8 @@ export function SupportButton() {
       </p>
       <p className="mt-1 text-xs text-[var(--color-ink-muted)]">
         アプリはずっと無料です。支援は気が向いたときだけで大丈夫。
+        <br />
+        サインインは不要です。支援後の返金はできません。
       </p>
       <button
         type="button"

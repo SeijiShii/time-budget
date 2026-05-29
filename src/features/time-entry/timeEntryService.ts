@@ -28,7 +28,7 @@ export const entryInputSchema = z
   })
   .refine(
     (v) => !(v.startedAt && v.endedAt) || new Date(v.endedAt) >= new Date(v.startedAt),
-    { message: '終了は開始より後にしてね', path: ['endedAt'] },
+    { message: '終了は開始より後に', path: ['endedAt'] },
   );
 
 export type EntryInput = z.infer<typeof entryInputSchema>;

@@ -57,7 +57,7 @@ export function ReviewPage() {
     <div className="py-6">
       <h1 className="text-xl font-extrabold">ふりかえり</h1>
       <p className="mt-1 text-sm text-[var(--color-ink-muted)]">
-        活動ごとに、どれだけ時間を使い、それは良い時間だったかを見返せます。
+        活動ごとのふりかえり
       </p>
 
       <div role="tablist" aria-label="期間" className="mt-4 flex gap-2">
@@ -85,7 +85,7 @@ export function ReviewPage() {
         </p>
       ) : !hasData ? (
         <div className="mt-12 text-center text-sm text-[var(--color-ink-muted)]">
-          この期間の記録はまだありません。記録すると、ここに時間と気分のふりかえりが出ます。
+          この期間の記録はありません。
         </div>
       ) : (
         <>
