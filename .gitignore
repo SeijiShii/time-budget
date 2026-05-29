@@ -16,3 +16,6 @@ npm-debug.log*
 coverage/
 .flow-loop-active
 .flow-needs-compact
+test-results/
+playwright-report/
+.playwright/
