@@ -10,7 +10,10 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "db:migrate": "bash scripts/with-env.sh npx drizzle-kit migrate",
+    "db:generate": "npx drizzle-kit generate",
+    "deploy": "bash scripts/deploy-prod.sh"
   },
   "dependencies": {
     "@clerk/backend": "^3.4.14",
