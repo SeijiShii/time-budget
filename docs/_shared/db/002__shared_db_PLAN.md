@@ -10,6 +10,7 @@
 | db/client.ts | Neon 接続 + drizzle client | @neondatabase/serverless, drizzle | 25 |
 | db/migrations/ | 生成マイグレーション | drizzle-kit | (生成) |
 | drizzle.config.ts | drizzle-kit 設定 | — | 15 |
+| db/queries/aggregateByActivity.ts | <!-- spec-review R3: activity/review 共通集計ヘルパ --> 活動別集計(SUM duration/AVG mood/COUNT/GROUP BY)。`(userId, {from?, to?})`、期間なし=全期間 | schema | 40 |
 
 ## 2. 実装 Phase 分割
 ### Phase 1 (RED→GREEN→IMPROVE): スキーマ定義 + 型

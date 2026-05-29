@@ -15,7 +15,7 @@
 
 ### UC2: 活動一覧 + 統計表示(concept §1.1 #3,4)
 - トリガー: ホーム / 活動一覧画面。
-- 処理: アクティブな活動(archived_at IS NULL)を取得し、各活動の **時間総計(SUM duration_min)** と **ムード平均(AVG mood → valueToMood)** と記録数を結合(ActivityWithStats)。
+- 処理: アクティブな活動(archived_at IS NULL)を取得し、各活動の **時間総計(SUM duration_min)** と **ムード平均(AVG mood → valueToMood)** と記録数を結合(ActivityWithStats)。<!-- spec-review R2/R3: この stats は全期間集計(提案ムード/一覧用)。期間フィルタ集計は review が担当。集計は _shared/db aggregateByActivity を共用。 -->
 - 出力: 活動カード一覧(名前 + 総時間 + 平均ムード表情 + 記録数)。
 
 ### UC3: 活動を選んで記録へ(concept §1.1 #3)

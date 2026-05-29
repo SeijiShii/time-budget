@@ -6,7 +6,7 @@
 ## 1. 実装対象ファイル一覧
 | ファイル | 責務 | 依存 | LOC |
 |---|---|---|---|
-| api/activities/index.ts | GET(stats JOIN)/ POST | db, auth, zod | 120 |
+| api/activities/index.ts | GET(全期間 stats、_shared/db aggregateByActivity 共用 R3)/ POST | db, auth, zod | 110 |
 | api/activities/[id].ts | PATCH(rename/archive) | db, auth, zod | 60 |
 | src/features/activity/ActivityList.tsx | 活動カード一覧 | TanStack Query, design-system | 120 |
 | src/features/activity/ActivityCard.tsx | カード(名前+総時間+平均ムード) | types | 70 |

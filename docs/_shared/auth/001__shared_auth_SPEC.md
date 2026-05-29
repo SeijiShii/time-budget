@@ -10,7 +10,7 @@
 - **クライアント**: ClerkProvider ラッパ + `useCurrentUser()`(匿名ゲスト or サインイン済の userId を返す)。
 - **サーバー(Vercel Functions)**: `requireUserId(req): string`(Clerk セッションから userId 抽出、未認証は匿名ゲスト userId を発行/取得)。`withOwner(handler)` ミドルウェア(全データ API に適用、SEC-001)。
 - **段階的認証**: 初回起動は匿名ゲスト(Clerk Anonymous / device-scoped)。クラウド同期・複数端末・支援(課金)時にサインイン誘導。
-- **データ引き継ぎ**: ゲスト → サインイン連携時、ゲスト userId の activities/time_entries を新 userId に付け替え(`UPDATE ... SET user_id = :newId WHERE user_id = :guestId`)。
+- **データ引き継ぎ**: ゲスト → サインイン連携時、ゲスト userId の activities/time_entries を新 userId に付け替え(`UPDATE ... SET user_id = :newId WHERE user_id = :guestId`)。<!-- spec-review R4: linkGuest は support 固有でなく、全サインイン完了フックで常時実行(支援経由サインインでも記録を確実に引き継ぐ) -->
 
 ## 2. 副作用
 - Clerk セッション操作。DB の user_id 付け替え(連携時)。

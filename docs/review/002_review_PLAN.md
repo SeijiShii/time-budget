@@ -6,7 +6,7 @@
 ## 1. 実装対象ファイル一覧
 | ファイル | 責務 | 依存 | LOC |
 |---|---|---|---|
-| api/review/index.ts | 期間集計(perActivity + overall) | db, auth, zod | 110 |
+| api/review/index.ts | 期間集計(perActivity=aggregateByActivity(from,to) 共用 R3 + overall) | db, auth, zod | 100 |
 | src/features/review/ReviewDashboard.tsx | 振り返り画面(期間選択 + サマリ + グラフ) | TanStack Query, Recharts | 160 |
 | src/features/review/PeriodPicker.tsx | 今週/今月/カスタム | — | 70 |
 | src/features/review/ActivityBars.tsx | 活動別 横棒(長さ=時間, 色=ムード) | Recharts, _shared/types | 100 |

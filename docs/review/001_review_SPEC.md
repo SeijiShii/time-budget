@@ -10,7 +10,7 @@
 ### UC1: 期間を選んで振り返る(concept §1.1 #4)
 - トリガー: 振り返り画面。
 - 入力: 期間選択(今週 / 今月 / カスタム範囲)。
-- 処理: 期間内の time_entries を user_id スコープで集計:
+- 処理: 期間内の time_entries を user_id スコープで集計:<!-- spec-review R2/R3: review は期間フィルタ集計(activity は全期間)。集計は _shared/db aggregateByActivity(userId,{from,to}) を共用。 -->
   - **活動別**: SUM(duration_min)=時間総計、AVG(mood)=ムード平均(→valueToMood)、COUNT
   - **全体**: 総時間、全体ムード平均、記録数
 - 出力:

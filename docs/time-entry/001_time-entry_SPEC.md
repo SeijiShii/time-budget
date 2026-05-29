@@ -23,7 +23,7 @@
   - started + ended 既知 → duration = round15(ended - started)
   - started + duration 既知 → ended = started + duration
   - ended + duration 既知 → started = ended - duration
-- **15分丸め**: duration は常に 15 の倍数。started/ended から算出した duration は最寄り 15 分に丸め。
+- **15分丸め**: duration は常に 15 の倍数。started/ended から算出した duration は最寄り 15 分に丸め。<!-- spec-review R1: 中間値は round half up(上側へ)で統一。valueToMood と同規則。 -->
 - 3 つ全部編集された場合は「最後に触れていない 1 つ」を再計算(整合維持)。
 - duration のみ入力(時刻なし)も許可(「90分ジョギングした」だけの記録)。
 

@@ -1,8 +1,8 @@
 # AI_LOG インデックス — 時間の家計簿
 
-**最終更新**: 2026-05-29 15:26
-**総セッション数**: 12
-**総 decision 数**: 30
+**最終更新**: 2026-05-29 15:44
+**総セッション数**: 13
+**総 decision 数**: 35
 
 > このフォルダは AI 主導の自走 / 後追いトレースを目的とする詳細ログ。
 > セッションごとに 1 ファイル、append-only、過去ファイルは削除・編集禁止。
@@ -14,6 +14,7 @@
 
 | ファイル | 実行日 | コマンド | 対象 | decision 範囲 | 状態 |
 |---|---|---|---|---|---|
+| [D20260529_013_spec-review_product.md](./D20260529_013_spec-review_product.md) | 2026-05-29 | /flow:spec-review | product | D20260529-031〜035 | 完了 |
 | [D20260529_012_feature_review.md](./D20260529_012_feature_review.md) | 2026-05-29 | /flow:feature | review | D20260529-029〜030 | 完了 |
 | [D20260529_011_feature_support.md](./D20260529_011_feature_support.md) | 2026-05-29 | /flow:feature | support | D20260529-028 | 完了 |
 | [D20260529_010_feature_time-entry.md](./D20260529_010_feature_time-entry.md) | 2026-05-29 | /flow:feature | time-entry | D20260529-027 | 完了 |

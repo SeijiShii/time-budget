@@ -24,7 +24,7 @@ export const MOODS = ['very_bad','bad','normal','good','very_good'] as const;
 export type Mood = typeof MOODS[number];
 export const MOOD_VALUE: Record<Mood, number> = { very_bad:-2, bad:-1, normal:0, good:1, very_good:2 };
 // 逆引き: 平均値(小数) → 最寄り Mood
-export function valueToMood(v: number): Mood; // round して -2..+2 にクランプ
+export function valueToMood(v: number): Mood; // round half up して -2..+2 にクランプ <!-- spec-review R1: 中間値は round half up で統一(timeCalc と同規則) -->
 ```
 
 ### Activity / TimeEntry
