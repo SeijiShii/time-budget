@@ -1,8 +1,8 @@
 # AI_LOG インデックス — 時間の家計簿
 
-**最終更新**: 2026-05-29 14:35
-**総セッション数**: 7
-**総 decision 数**: 23
+**最終更新**: 2026-05-29 14:46
+**総セッション数**: 8
+**総 decision 数**: 25
 
 > このフォルダは AI 主導の自走 / 後追いトレースを目的とする詳細ログ。
 > セッションごとに 1 ファイル、append-only、過去ファイルは削除・編集禁止。
@@ -14,6 +14,7 @@
 
 | ファイル | 実行日 | コマンド | 対象 | decision 範囲 | 状態 |
 |---|---|---|---|---|---|
+| [D20260529_008_feature_legal.md](./D20260529_008_feature_legal.md) | 2026-05-29 | /flow:feature | legal | D20260529-024〜025 | 完了 |
 | [D20260529_007_feature__shared_auth.md](./D20260529_007_feature__shared_auth.md) | 2026-05-29 | /flow:feature | _shared/auth | D20260529-023 | 完了 |
 | [D20260529_006_feature__shared_types.md](./D20260529_006_feature__shared_types.md) | 2026-05-29 | /flow:feature | _shared/types | D20260529-022 | 完了 |
 | [D20260529_005_feature__shared_db.md](./D20260529_005_feature__shared_db.md) | 2026-05-29 | /flow:feature | _shared/db | D20260529-020〜021 | 完了 |
@@ -42,6 +43,8 @@
 |---|---|---|---|
 | [論点-006] | SEC-004 秘密情報(VITE_)Medium | D20260529_002 | D20260529-014 |
 | [論点-007] | SEC-005 レート制限/webhook Medium | D20260529_002 | D20260529-015 |
+
+| [論点-008] | 特商法 事業者情報の確定(legal) | D20260529_008 | D20260529-025 |
 
 ## Superseded chain(旧 Open → 新解決)
 
