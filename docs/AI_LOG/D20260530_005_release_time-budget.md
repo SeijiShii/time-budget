@@ -23,3 +23,10 @@
   depends_on: [D20260530-015]
   context: "test モード確定。Clerk production=本番ドメイン前提(CF-005)ゆえドメインが live化の上流。deploy方法=scripts/deploy-prod.sh(vercel --prebuilt)検出済。"
 ```
+
+## 追記 (Phase 3.2 ドメイン)
+- サブドメイン確定: time-budget.givers.work（既存ドメイン givers.work / DNS=ConoHa）。
+- vercel domains add 完了。ConoHa に CNAME 設定済（権威 dig: 474078b96be8b870.vercel-dns-017.com. = project-specific CNAME、CF-20260528-028 で正常）。
+- Vercel 検証状態の確認は §1.5.11 システム高負荷で timeout、pause。DNS 伝播 + Vercel 自動検証を待つ。
+- ⚠️ 運用注意: DATABASE_URL 実値を一度チャットに表示してしまった（sed マスク regex の漏れ、git 非混入）。要否でユーザーが Neon パスワードローテーション可。
+- 次（環境安定後）: ① vercel domains inspect で Valid 確認 → ② Clerk production instance 作成（本番ドメイン CNAME 設定）+ live キー → ③ Stripe live キー → ④ deploy-prod.sh 再デプロイ → ⑤ 実課金疎通(B-4) → ⑥ promote。
