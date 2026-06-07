@@ -15,6 +15,9 @@ service-hub 連携用 service-info エンドポイント (O48 v2)。`GET /api/hu
 | 002 | 002__shared_service-info_PLAN.md | PLAN | 設計済 | 2026-06-08 | 実装計画 (collect/route/entrypoint) |
 | 003 | 003__shared_service-info_UNIT_TEST.md | UNIT_TEST | 設計済 | 2026-06-08 | 単体テスト計画 |
 | 004 | 004__shared_service-info_E2E_TEST.md | E2E_TEST | 設計済 | 2026-06-08 | HTTP 統合テスト計画 |
+| 905 | 905__shared_service-info_SPEC_REVIEW.md | SPEC_REVIEW | レビュー済 | 2026-06-08 | 設計レビュー (R1/R2/R3) |
+| 101 | 101__shared_service-info_IMPL_REPORT.md | IMPL_REPORT | 実装完了 | 2026-06-08 | 実装レポート |
+| 102 | 102__shared_service-info_UNIT_TEST_REPORT.md | UNIT_TEST_REPORT | 実装完了 | 2026-06-08 | 単体テスト 16件 green |
 
 ## サブフォルダ(改修・バグ修正・クレーム判定履歴)
 | パス | 種別 | issue/slug | 状態 | 概要 | INDEX |
