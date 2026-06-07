@@ -10,8 +10,8 @@
 | ファイル | 責務 | 依存 | LOC 見積 |
 |---|---|---|---|
 | `src/features/service-info/collect.ts` | `collectServiceInfo(db)` — 集計クエリ → `ServiceInfo`。型定義（`Metric` / `ServiceInfo`）も export。injectable db。 | db/schema, drizzle | ~90 |
-| `src/features/service-info/route.ts` | `handleHubServiceInfo(opts)` — path/method 確認 + Bearer 認証 + モジュールキャッシュ + collect 呼び出し。`__resetServiceInfoCache()` をテスト用に export。 | collect | ~55 |
-| `api/hub/service-info.ts` | Vercel Function entrypoint。`route.ts` を呼び、ApiResult を res に流す。 | route, _lib/runtime(getDb), @vercel/node | ~25 |
+| `src/features/service-info/route.ts` | `handleHubServiceInfo(opts)` — path/method 確認 + Bearer 認証 + モジュールキャッシュ + collect 呼び出し。`__resetServiceInfoCache()` をテスト用に export。**戻り値はローカル最小型 `{ status: number; body: unknown } \| null`**（naze-bako の `@/server/route-api` ApiResult は time-budget に存在しないため import しない）。 | collect | ~55 |
+| `api/hub/service-info.ts` | Vercel Function entrypoint。既存 `allow(req,res,['GET'])` で method、`route.ts` を呼び status/body を res に流す。`requireUserId` は使わない（HUB 認証は env secret 比較）。 | route, _lib/runtime(getDb, allow), @vercel/node | ~25 |
 | `.env.example` | `HUB_SERVICE_INFO_SECRET=` 追記（実値は書かない） | — | +2 |
 
 > 既存 `api/_lib/runtime.ts` の `getDb()` を再利用。`requireUserId` は使わない（HUB 認証はユーザー ctx 非依存）。

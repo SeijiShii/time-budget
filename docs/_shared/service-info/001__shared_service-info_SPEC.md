@@ -35,7 +35,8 @@ interface ServiceInfo {
   schemaVersion: 2;
   service: 'time-budget';
   status: 'ok' | 'degraded' | 'down';
-  version?: string;                 // package.json version
+  version?: string;                 // <!-- spec-review R2: optional。runtime で package.json を読まずビルド定数 or 省略（P14 責務/ビルド境界）。 -->
+  // ↑ ビルド時定数 or 省略（Vercel 関数で package.json runtime 読みは避ける）
   iconUrl?: string;                 // https://time-budget.givers.work/favicon.svg
   metrics: Metric[];
   generatedAt: string;              // ISO 8601
