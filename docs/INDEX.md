@@ -26,6 +26,7 @@
 | 1 | [_shared/db](./_shared/db/) | 実装完了 | ✅ | [INDEX](./_shared/db/INDEX.md) |
 | 1 | [_shared/types](./_shared/types/) | 実装完了 | ✅ | [INDEX](./_shared/types/INDEX.md) |
 | 2 | [_shared/auth](./_shared/auth/) | 設計済 | ✅ | [INDEX](./_shared/auth/INDEX.md) |
+| 3 | [_shared/service-info](./_shared/service-info/) | 設計済 | ✅ | [INDEX](./_shared/service-info/INDEX.md) |
 
 ## 見積もり
 | ファイル | 種別 | 最終更新 |
