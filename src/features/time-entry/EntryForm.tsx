@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import { MoodSelector } from "../mood/MoodSelector";
-import { TimeSelect } from "./TimeSelect";
 import { useSubmitGuard } from "@/components/ui/useSubmitGuard";
 import { BlockingOverlay } from "@/components/ui/BlockingOverlay";
 import { roundTo15, resolveDuration } from "@/lib/timeCalc";
@@ -105,8 +104,26 @@ export function EntryForm({
       </div>
 
       <fieldset className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-2">
-        <TimeSelect label="開始" value={start} onChange={setStart} />
-        <TimeSelect label="終了" value={end} onChange={setEnd} />
+        <label className="flex flex-col text-xs text-[var(--color-ink-muted)]">
+          開始
+          <input
+            type="time"
+            value={start}
+            step={900}
+            onChange={(e) => setStart(e.target.value)}
+            className="mt-1 w-full rounded-[var(--radius-sm)] border border-[var(--color-line)] px-2 py-1"
+          />
+        </label>
+        <label className="flex flex-col text-xs text-[var(--color-ink-muted)]">
+          終了
+          <input
+            type="time"
+            value={end}
+            step={900}
+            onChange={(e) => setEnd(e.target.value)}
+            className="mt-1 w-full rounded-[var(--radius-sm)] border border-[var(--color-line)] px-2 py-1"
+          />
+        </label>
         <label className="flex flex-col text-xs text-[var(--color-ink-muted)]">
           経過(分)
           {autoDuration !== null ? (

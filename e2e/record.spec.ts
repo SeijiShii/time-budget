@@ -67,9 +67,7 @@ test("終了<開始 でエラー、記録ボタン無効", async ({ page }) => {
   await mockApi(page, [activity()]);
   await page.goto("/");
   await page.getByRole("button", { name: /ジョギング/ }).click();
-  await page.getByLabel("開始 時").selectOption("10");
-  await page.getByLabel("開始 分").selectOption("0");
-  await page.getByLabel("終了 時").selectOption("9");
-  await page.getByLabel("終了 分").selectOption("0");
+  await page.getByLabel("開始").fill("10:00");
+  await page.getByLabel("終了").fill("09:00");
   await expect(page.getByText("終了は開始より後に")).toBeVisible();
 });
