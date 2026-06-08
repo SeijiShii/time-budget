@@ -9,6 +9,7 @@ import { cpSync, mkdirSync, writeFileSync, rmSync, readdirSync, statSync } from 
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execSync } from 'node:child_process';
+import { vcConfigObject } from './vercel-fn-config.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url)) + '/..';
 const OUT = join(root, '.vercel/output');
@@ -53,9 +54,10 @@ for (const entry of entries) {
     banner: { js: "import { createRequire as _cr } from 'module'; const require = _cr(import.meta.url);" },
     logLevel: 'warning',
   });
+  // 生 body 必須ルート (Stripe webhook) は shouldAddHelpers:false (CF-20260607-001)。設定は vercel-fn-config.mjs が SoT。
   writeFileSync(
     join(funcDir, '.vc-config.json'),
-    JSON.stringify({ runtime: 'nodejs20.x', handler: 'index.mjs', launcherType: 'Nodejs', shouldAddHelpers: true }, null, 2),
+    JSON.stringify(vcConfigObject(rel), null, 2),
   );
 }
 console.log(`▶ bundled ${entries.length} api functions`);
