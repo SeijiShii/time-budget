@@ -46,3 +46,9 @@
 
 → 配置通知後: agent が prefix 検証 → `scripts/sync-prod-env.sh` → `scripts/deploy-prod.sh`（--prebuilt, 関数数ガード）→ §3.4 スモーク（/api 非500 + authed 200 + webhook 疎通）→ 実課金1回(B-4) → promote 生成。
 
+## 追記: live 化前に release blocker を 1 件修正（CF-20260607-001）
+- **Stripe webhook の生 body 保持 fix**（commit `e9d1951`）。`vercel-build.mjs` が全関数に一律 `shouldAddHelpers:true` → Vercel ランチャが body 事前消費 → 署名検証が生バイト不一致で必ず 400 → 寄付が DB に無記録（naze-bako と同一の罠）。`scripts/vercel-fn-config.mjs`（RAW_BODY_ROUTES）+ webhook ハンドラを生 req/res 化で是正。webhook.func = `shouldAddHelpers:false` をビルド出力で実証。全 98 green / tsc clean / 関数 9。
+- **webhook エンドポイント提示**: `https://time-budget.givers.work/api/support/webhook`（live 登録 + `checkout.session.completed`）。
+- Clerk production DNS（ConoHa, 5 CNAME）: ユーザー追加中。VITE_STRIPE_PUBLISHABLE_KEY は未使用のため .env.example + prod env から削除（commit 含む）。
+- [flow] release.md への学習（webhook FILL 時に endpoint URL 必須提示）はクラスファイアでブロック → ユーザー承認待ち。
+
