@@ -22,6 +22,8 @@
 | **status (service-info)** | `ok` (部分集計失敗時 `degraded` フォールバック) |
 | **lifecycle** | active (本番デプロイ済) |
 | **共有シークレット設定状況** | `.env.production.local` に設定済 (値は非表示)。`scripts/smoke-prod.sh` が prod env を参照し live 検証 |
+| **Vercel project id** | `prj_VuDsoHgEuVocsWRVIprIHVwUYOYe` (orgId: `team_p7VAtJ6LvjNTL0fz6EWQXKLx` / projectName: `time-budget`) |
+| **Neon project id** | ⚠️ 接続文字列から導出不可。endpoint host = `ep-flat-union-aoysg4rn-pooler.c-2.ap-southeast-1.aws.neon.tech` → **Neon console か `neonctl projects list` で project id を確認**して入力 |
 
 ## endpoint 実装診断 (O48)
 
@@ -43,8 +45,10 @@
 - ✅ iconUrl — favicon.svg 公開ホスト配信
 - ✅ 共有シークレット — prod env に設定済 (中央発番値、自己生成していない)
 - ✅ MAU 自己申告 — 含む
+- ✅ **Vercel project id** — `.vercel/project.json` から取得 (`prj_VuDsoHgEuVocsWRVIprIHVwUYOYe`)
+- ⚠️ **Neon project id** — 接続文字列からは endpoint host しか取れない。**Neon console / `neonctl projects list` で project id を確認**してから入力 (closer)
 
-→ **欠落なし。HUB ダッシュボードへそのまま登録可能。**
+→ **Neon project id の確認 1 点を除き、HUB ダッシュボードへ登録可能。**
 
 ## ⚠️ cross-repo follow-up (CF-20260607-002 / O48 notes)
 
