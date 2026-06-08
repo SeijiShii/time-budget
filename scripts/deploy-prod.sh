@@ -17,5 +17,8 @@ if find .vercel/output/functions -name '*.js' | grep -q .; then
 fi
 echo "   OK (全 handler が .mjs bundle)"
 
+echo "③.5 raw-body 整合ガード (CF-20260608-002: raw-body webhook が shouldAddHelpers:false か)"
+node scripts/check-raw-body.mjs
+
 echo "④ vercel deploy --prebuilt --prod"
 vercel deploy --prebuilt --prod
