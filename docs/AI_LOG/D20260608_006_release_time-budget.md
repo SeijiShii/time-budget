@@ -50,5 +50,28 @@
 - **Stripe webhook の生 body 保持 fix**（commit `e9d1951`）。`vercel-build.mjs` が全関数に一律 `shouldAddHelpers:true` → Vercel ランチャが body 事前消費 → 署名検証が生バイト不一致で必ず 400 → 寄付が DB に無記録（naze-bako と同一の罠）。`scripts/vercel-fn-config.mjs`（RAW_BODY_ROUTES）+ webhook ハンドラを生 req/res 化で是正。webhook.func = `shouldAddHelpers:false` をビルド出力で実証。全 98 green / tsc clean / 関数 9。
 - **webhook エンドポイント提示**: `https://time-budget.givers.work/api/support/webhook`（live 登録 + `checkout.session.completed`）。
 - Clerk production DNS（ConoHa, 5 CNAME）: ユーザー追加中。VITE_STRIPE_PUBLISHABLE_KEY は未使用のため .env.example + prod env から削除（commit 含む）。
-- [flow] release.md への学習（webhook FILL 時に endpoint URL 必須提示）はクラスファイアでブロック → ユーザー承認待ち。
+- [flow] release.md 学習: CF-20260608-001（webhook endpoint 必須提示, commit 9c09250）+ CF-20260608-002（raw-body 静的検出ガード, commit b3d479c）を flow-suite repo に適用済。time-budget は deploy-prod.sh ③.5 に guard 実装（commit d9572c5）。
+
+## 追記: 本番 live デプロイ完了（Class B 承認済）
+- live キー prefix 検証: CLERK sk_live_/pk_live_ / STRIPE sk_live_/whsec_ / HUB secret / DATABASE_URL すべて ✓、test キー残留 0。
+- Clerk production DNS（5 CNAME）全解決 ✓。
+- `bash scripts/deploy-prod.sh` 実行（Class B 明示承認）: sync(live) → build(raw-body guard pass) → deploy --prebuilt --prod → READY、aliased https://time-budget.givers.work。
+- **post-deploy スモーク 6/6 green**: frontend 200 / O22 guest 200(activities,review) / O48 service-info 401(gate)+200(authed, metrics=mau/total_entries/tip_total_yen) / webhook raw-body bad-sig→400（本番で署名検証動作）。
+- production-spec: 本番キー live 化済（CF-009 達成、test 居座り回避）。
+
+## Decisions
+```
+- id: D20260608-015
+  timestamp: 2026-06-08T12:50:00+09:00
+  command: /flow:release
+  phase: Phase 3 デプロイ（Class B）
+  question: 本番 live デプロイ実行
+  chosen: "実行（bash scripts/deploy-prod.sh）→ READY + smoke 6/6 green"
+  chosen_type: explicit-choice
+  context: "live キー全 prefix 検証 + Clerk DNS 全解決 + Class B 明示承認。raw-body guard pass。"
+```
+
+## 残（最終）
+- **B-4 実課金疎通 1 回**: live サイトで ¥100 支援を 1 回 → webhook が donation を cost_log に記録するか（good-signature 経路の最終確認）= ユーザー操作。
+- **promote**: 告知文生成（Class A, §4.7 public-facing, 告知 URL=https://time-budget.givers.work）。
 
