@@ -1,11 +1,24 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { EntryForm } from "./EntryForm";
 
-const setTime = async (label: string, hhmm: string) => {
-  await userEvent.clear(screen.getByLabelText(label));
-  await userEvent.type(screen.getByLabelText(label), hhmm);
+const setTime = async (label: string, hh: string, mm: string) => {
+  await userEvent.click(screen.getByRole("button", { name: `${label}を選ぶ` }));
+  const dialog = screen.getByRole("dialog", { name: `${label}の時刻選択` });
+  await userEvent.click(
+    within(within(dialog).getByRole("list", { name: "時" })).getByRole(
+      "button",
+      { name: hh },
+    ),
+  );
+  await userEvent.click(
+    within(within(dialog).getByRole("list", { name: "分" })).getByRole(
+      "button",
+      { name: mm },
+    ),
+  );
+  await userEvent.click(within(dialog).getByRole("button", { name: "決定" }));
 };
 
 describe("EntryForm", () => {
@@ -28,8 +41,8 @@ describe("EntryForm", () => {
         onSubmit={() => {}}
       />,
     );
-    await setTime("開始", "09:00");
-    await setTime("終了", "10:00");
+    await setTime("開始", "09", "00");
+    await setTime("終了", "10", "00");
     expect(screen.getByLabelText("経過時間(自動)")).toHaveTextContent("60");
   });
 
@@ -64,8 +77,8 @@ describe("EntryForm", () => {
         onSubmit={onSubmit}
       />,
     );
-    await setTime("開始", "10:00");
-    await setTime("終了", "09:00");
+    await setTime("開始", "10", "00");
+    await setTime("終了", "09", "00");
     expect(screen.getByText("終了は開始より後に")).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: /記録する/ }));
     expect(onSubmit).not.toHaveBeenCalled();
