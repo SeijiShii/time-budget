@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { api } from "@/lib/api";
+import { SubmitButton } from "@/components/ui/SubmitButton";
 
 /**
  * 作者を支援(tip-jar、support/001_SPEC §1.1 導線)。
@@ -11,12 +12,6 @@ export function SupportButton() {
   const [note, setNote] = useState<string | null>(null);
   const checkout = useMutation({
     mutationFn: () => api.createSupportCheckout(),
-    onSuccess: ({ url }) => {
-      window.location.href = url;
-    },
-    onError: () => {
-      setNote("うまくいきませんでした。時間をおいて試してね");
-    },
   });
 
   return (
@@ -31,17 +26,23 @@ export function SupportButton() {
         <br />
         サインインは不要です。支援後の返金はできません。
       </p>
-      <button
-        type="button"
-        onClick={() => {
-          setNote(null);
-          checkout.mutate();
-        }}
-        disabled={checkout.isPending}
-        className="mt-3 rounded-full bg-[var(--color-accent)] px-6 py-2 text-sm font-bold text-[var(--color-ink)] transition active:scale-95 disabled:opacity-50"
-      >
-        {checkout.isPending ? "準備中…" : "作者を支援する"}
-      </button>
+      <div className="mt-3 inline-block">
+        <SubmitButton
+          overlayLabel="準備中…"
+          onSubmit={async () => {
+            setNote(null);
+            try {
+              const { url } = await checkout.mutateAsync();
+              window.location.href = url;
+            } catch {
+              setNote("うまくいきませんでした。時間をおいて試してね");
+            }
+          }}
+          className="rounded-full bg-[var(--color-accent)] px-6 py-2 text-sm font-bold text-[var(--color-ink)] transition active:scale-95 disabled:opacity-50"
+        >
+          作者を支援する
+        </SubmitButton>
+      </div>
       {note && (
         <p className="mt-2 text-xs text-[var(--color-ink-muted)]">{note}</p>
       )}

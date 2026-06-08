@@ -1,5 +1,8 @@
 import { useMemo, useState } from "react";
 import { MoodSelector } from "../mood/MoodSelector";
+import { TimeSelect } from "./TimeSelect";
+import { useSubmitGuard } from "@/components/ui/useSubmitGuard";
+import { BlockingOverlay } from "@/components/ui/BlockingOverlay";
 import { roundTo15, resolveDuration } from "@/lib/timeCalc";
 import type { Mood } from "@/types/mood";
 
@@ -53,6 +56,7 @@ export function EntryForm({
 
   const effectiveDuration = autoDuration ?? durationInput;
   const invalid = start && end && autoDuration === null; // 終了<開始
+  const { pending, run } = useSubmitGuard(); // O59: 二重押下ガード
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -65,13 +69,15 @@ export function EntryForm({
         endedAt: en,
         durationMin: durationInput,
       }) ?? durationInput;
-    onSubmit({
-      durationMin,
-      mood,
-      loggedDate,
-      startedAt: s ? s.toISOString() : null,
-      endedAt: en ? en.toISOString() : null,
-    });
+    void run(() =>
+      onSubmit({
+        durationMin,
+        mood,
+        loggedDate,
+        startedAt: s ? s.toISOString() : null,
+        endedAt: en ? en.toISOString() : null,
+      }),
+    );
   };
 
   return (
@@ -98,27 +104,9 @@ export function EntryForm({
         />
       </div>
 
-      <fieldset className="grid grid-cols-3 gap-2">
-        <label className="flex flex-col text-xs text-[var(--color-ink-muted)]">
-          開始
-          <input
-            type="time"
-            value={start}
-            step={900}
-            onChange={(e) => setStart(e.target.value)}
-            className="mt-1 rounded-[var(--radius-sm)] border border-[var(--color-line)] px-2 py-1"
-          />
-        </label>
-        <label className="flex flex-col text-xs text-[var(--color-ink-muted)]">
-          終了
-          <input
-            type="time"
-            value={end}
-            step={900}
-            onChange={(e) => setEnd(e.target.value)}
-            className="mt-1 rounded-[var(--radius-sm)] border border-[var(--color-line)] px-2 py-1"
-          />
-        </label>
+      <fieldset className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-2">
+        <TimeSelect label="開始" value={start} onChange={setStart} />
+        <TimeSelect label="終了" value={end} onChange={setEnd} />
         <label className="flex flex-col text-xs text-[var(--color-ink-muted)]">
           経過(分)
           {autoDuration !== null ? (
@@ -157,13 +145,15 @@ export function EntryForm({
         <MoodSelector value={mood} onChange={setMood} />
       </div>
 
-      <button
-        type="submit"
-        disabled={submitting || !!invalid}
-        className="w-full rounded-[var(--radius)] bg-[var(--color-primary)] py-3 font-bold text-white transition active:scale-[0.98] disabled:opacity-50"
-      >
-        {effectiveDuration}分を記録する
-      </button>
+      <BlockingOverlay active={pending || !!submitting} label="記録中…">
+        <button
+          type="submit"
+          disabled={submitting || pending || !!invalid}
+          className="w-full rounded-[var(--radius)] bg-[var(--color-primary)] py-3 font-bold text-white transition active:scale-[0.98] disabled:opacity-50"
+        >
+          {effectiveDuration}分を記録する
+        </button>
+      </BlockingOverlay>
     </form>
   );
 }

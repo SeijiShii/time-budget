@@ -3,6 +3,7 @@ import { useActivities, useCreateActivity } from "../activity/useActivities";
 import { useCreateEntry } from "../time-entry/useEntries";
 import { EntryForm, type EntryFormValues } from "../time-entry/EntryForm";
 import { MoodFace } from "../mood/MoodFace";
+import { SubmitButton } from "@/components/ui/SubmitButton";
 import type { ActivityWithStats } from "@/types/models";
 
 /** ホーム = 記録の入口。O41 リード文 + 活動選択 + 記録入力。 */
@@ -108,13 +109,14 @@ export function HomePage() {
             maxLength={100}
             className="flex-1 rounded-[var(--radius)] border border-[var(--color-line)] px-3 py-2"
           />
-          <button
-            onClick={handleAdd}
-            disabled={createActivity.isPending || !newName.trim()}
+          <SubmitButton
+            onSubmit={handleAdd}
+            disabled={!newName.trim()}
+            overlayLabel="追加中…"
             className="rounded-[var(--radius)] bg-[var(--color-accent)] px-4 py-2 font-bold text-[var(--color-ink)] disabled:opacity-50"
           >
             追加
-          </button>
+          </SubmitButton>
         </div>
       </section>
     </div>
