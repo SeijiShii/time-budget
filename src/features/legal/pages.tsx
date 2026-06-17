@@ -1,22 +1,43 @@
-import { LegalLayout } from './LegalLayout';
+import { LegalLayout } from "./LegalLayout";
 
-const H2 = ({ children }: { children: string }) => <h2 className="text-lg font-bold mt-6">{children}</h2>;
+const H2 = ({ children }: { children: string }) => (
+  <h2 className="text-lg font-bold mt-6">{children}</h2>
+);
 
 export function PrivacyPage() {
   return (
     <LegalLayout title="プライバシーポリシー">
-      <p>「時間の家計簿」(以下、本サービス)におけるユーザーの個人情報の取り扱いについて定めます。</p>
+      <p>
+        「時間の家計簿」(以下、本サービス)におけるユーザーの個人情報の取り扱いについて定めます。
+      </p>
       <H2>取得する情報</H2>
-      <p>認証情報(メールアドレス等、Clerk 経由)、記録した活動・時間・気分などのデータ。</p>
+      <p>
+        認証情報(メールアドレス等、Clerk
+        経由)、記録した活動・時間・気分などのデータ。
+      </p>
       <H2>利用目的</H2>
       <p>記録の保存・表示・振り返り機能の提供、サービス改善のため。</p>
       <H2>第三者提供</H2>
-      <p>法令に基づく場合を除き、本人の同意なく第三者へ提供しません。データの売買は行いません。</p>
+      <p>
+        法令に基づく場合を除き、本人の同意なく第三者へ提供しません。データの売買は行いません。
+      </p>
       <H2>外部サービス</H2>
-      <p>認証に Clerk、データ保存に Neon、エラー監視に Sentry(個人情報はマスクして送信)、アクセス計測に Vercel Web Analytics(Cookie 不使用)を利用します。</p>
+      <p>
+        認証に Clerk、データ保存に Neon、エラー監視に
+        Sentry(個人情報はマスクして送信)、アクセス計測に Vercel Web
+        Analytics(Cookie 不使用)を利用します。
+      </p>
       <H2>開示・訂正・削除</H2>
-      <p>ご自身のデータの開示・訂正・削除をご希望の場合はお問い合わせください。</p>
-      <p className="text-sm text-[var(--color-ink-muted)]">最終更新: 2026-05-29</p>
+      <p>
+        記録した活動・時間・気分などのデータは、いつでもアプリ内(設定 →
+        「全データを削除」)でご自身で削除できます。ゲスト(サインインなし)でご利用の場合、運営側ではあなたを個人として特定できないため、削除はこのアプリ内のセルフサービスで行っていただく形になります。
+      </p>
+      <p>
+        サインイン済みのデータの開示・訂正については、お問い合わせください。
+      </p>
+      <p className="text-sm text-[var(--color-ink-muted)]">
+        最終更新: 2026-05-29
+      </p>
     </LegalLayout>
   );
 }
@@ -26,14 +47,22 @@ export function TermsPage() {
     <LegalLayout title="利用規約">
       <p>本規約は、本サービスの利用条件を定めるものです。</p>
       <H2>サービス内容</H2>
-      <p>本サービスは時間とムードの記録・振り返りを提供します。基本機能は無料で利用できます。</p>
+      <p>
+        本サービスは時間とムードの記録・振り返りを提供します。基本機能は無料で利用できます。
+      </p>
       <H2>禁止事項</H2>
       <p>法令違反、他者への迷惑行為、本サービスの運営妨害を禁止します。</p>
       <H2>免責</H2>
-      <p>本サービスは現状有姿で提供され、データの保全・可用性を完全には保証しません。重要なデータはエクスポート機能等でお手元に保管してください。</p>
+      <p>
+        本サービスは現状有姿で提供され、データの保全・可用性を完全には保証しません。重要なデータはエクスポート機能等でお手元に保管してください。
+      </p>
       <H2>作者支援(任意)</H2>
-      <p>本サービスを気に入った場合、任意で作者を支援(100円)できます。支援は任意であり、支援の有無で機能差はありません。</p>
-      <p className="text-sm text-[var(--color-ink-muted)]">最終更新: 2026-05-29</p>
+      <p>
+        本サービスを気に入った場合、任意で作者を支援(100円)できます。支援は任意であり、支援の有無で機能差はありません。
+      </p>
+      <p className="text-sm text-[var(--color-ink-muted)]">
+        最終更新: 2026-05-29
+      </p>
     </LegalLayout>
   );
 }
@@ -74,7 +103,9 @@ export function CommercialTransactionsPage() {
           </tr>
         </tbody>
       </table>
-      <p className="text-sm text-[var(--color-ink-muted)]">最終更新: 2026-05-29</p>
+      <p className="text-sm text-[var(--color-ink-muted)]">
+        最終更新: 2026-05-29
+      </p>
     </LegalLayout>
   );
 }

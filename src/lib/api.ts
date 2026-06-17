@@ -70,4 +70,8 @@ export const api = {
     req<ReviewResult>(`/api/review?from=${from}&to=${to}`),
   createSupportCheckout: () =>
     req<{ url: string }>("/api/support/checkout", { method: "POST" }),
+  deleteAllData: () =>
+    req<{ deletedEntries: number; deletedActivities: number }>("/api/account", {
+      method: "DELETE",
+    }),
 };

@@ -7,6 +7,7 @@ import {
 } from "./features/legal/pages";
 import { HomePage } from "./features/home/HomePage";
 import { ReviewPage } from "./features/review/ReviewPage";
+import { AccountPage } from "./features/account/AccountPage";
 
 function TopNav() {
   const cls = ({ isActive }: { isActive: boolean }) =>
@@ -39,6 +40,7 @@ export function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/review" element={<ReviewPage />} />
+          <Route path="/settings" element={<AccountPage />} />
           <Route path="/legal/privacy" element={<PrivacyPage />} />
           <Route path="/legal/terms" element={<TermsPage />} />
           <Route
