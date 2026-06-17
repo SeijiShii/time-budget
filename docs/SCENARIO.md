@@ -69,12 +69,11 @@
 - 検証済: 全 124 unit green + tsc clean、release-pre full audit (AUDIT_20260617_1634) = Critical/High/Medium 0
 - 最終更新セッション: D20260617_009 (/flow:release、live 状態訂正)
 - 完了: [Phase 1-4 + live 化 + 独自ドメイン + AUDIT_20260617 の全 finding closed]
-- 本セッション成果 (未デプロイ): O12×O22 セルフ削除 (/settings + DELETE /api/account) / O48 service-info v3 summary / O62 Footer back-link / O31 share / 論点-001/002 §7 移動 / secure L1 0 findings
-- 残 (Class B):
-  1. **本セッション 13 commits を本番へ再デプロイ** (現 prod は 2026-06-08 版、account 削除等が未反映) — §1.0c で preview 先行 or prod 直行を選択
-  2. (再デプロイ後) post-deploy スモーク: 削除フロー / service-info v3 summary / 課金 webhook 疎通
+- 本セッション成果 (✅ 本番デプロイ済 2026-06-17、HEAD 800c631): O12×O22 セルフ削除 (/settings + DELETE /api/account) / O48 service-info v3 summary / O62 Footer back-link / O31 share / 論点-001/002 §7 移動 / secure L1 0 findings
+- デプロイ検証: GET / =200 / GET /settings =200 / service-info =schemaVersion:3 + summary + status:ok (v3 契約本番稼働確認)
 - promote: 2026-06-08 告知文生成済 (docs/marketing/)、告知 URL = time-budget.givers.work
-- 次の推奨: 本セッションの改修を本番へ再デプロイ (data 系=削除 endpoint 含むため preview 先行を推奨)
+- 残 (任意・Class B 人手): 削除フロー実機 1 周 (実データ削除のため任意) / Stripe webhook 疎通確認 (dashboard テストイベント、本セッション webhook 未変更=回帰リスク低)
+- 次の推奨: 様子見 (本番 live 稼働 + audit drift 全是正済)。新たな claim/改修が来たら /flow:claim or /flow:revise
 <!-- AUTO-GENERATED:END scenario-cursor -->
 
 ## 6. 変更履歴
