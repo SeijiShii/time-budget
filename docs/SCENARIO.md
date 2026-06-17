@@ -72,8 +72,9 @@
 - 本セッション成果 (✅ 本番デプロイ済 2026-06-17、HEAD 800c631): O12×O22 セルフ削除 (/settings + DELETE /api/account) / O48 service-info v3 summary / O62 Footer back-link / O31 share / 論点-001/002 §7 移動 / secure L1 0 findings
 - デプロイ検証: GET / =200 / GET /settings =200 / service-info =schemaVersion:3 + summary + status:ok (v3 契約本番稼働確認)
 - promote: 2026-06-08 告知文生成済 (docs/marketing/)、告知 URL = time-budget.givers.work
-- 残 (任意・Class B 人手): 削除フロー実機 1 周 (実データ削除のため任意) / Stripe webhook 疎通確認 (dashboard テストイベント、本セッション webhook 未変更=回帰リスク低)
-- 次の推奨: 様子見 (本番 live 稼働 + audit drift 全是正済)。新たな claim/改修が来たら /flow:claim or /flow:revise
+- 本番バグ修正 (C20260617-001): neon-http が db.transaction 非対応 → purgeOwnerData/linkGuest を逐次クエリ化。本番再デプロイ + 実本番削除検証済 (DELETE /api/account → 200 {1,1}、GET 後 空)。linkGuest 同根 latent も解消
+- 残 (任意・Class B 人手): Stripe webhook 疎通確認 (dashboard テストイベント、本セッション webhook 未変更=回帰リスク低)
+- 次の推奨: 様子見 (本番 live 稼働 + audit drift 全是正 + 削除バグ修正済)。新たな claim/改修が来たら /flow:claim or /flow:revise
 <!-- AUTO-GENERATED:END scenario-cursor -->
 
 ## 6. 変更履歴
