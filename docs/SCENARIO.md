@@ -74,8 +74,8 @@
 - promote: 2026-06-08 告知文生成済 (docs/marketing/)、告知 URL = time-budget.givers.work
 - 本番バグ修正 (C20260617-001): neon-http が db.transaction 非対応 → purgeOwnerData/linkGuest を逐次クエリ化。本番再デプロイ + 実本番削除検証済 (DELETE /api/account → 200 {1,1}、GET 後 空)。linkGuest 同根 latent も解消
 - 残 (任意・Class B 人手): Stripe webhook 疎通確認 (dashboard テストイベント、本セッション webhook 未変更=回帰リスク低)
-- claim C20260617-002 (Google サインインなし): 仕様検討漏れ判定 → revise でサインイン/アップグレード UI 実装済 (AuthControls + TopNav/設定 配線、128 green、未デプロイ)
-- 次の一手 (Class C/B, user): ① Clerk production instance に Google OAuth 設定 (GCP Console OAuth client + Clerk dashboard custom credentials、release §3.1) → ② 本セッションの UI を本番デプロイ → ③ 実機で Google サインイン 1 周検証 (aged guest 含む)
+- claim C20260617-002 (Google サインインなし): revise でサインイン/アップグレード UI 実装 (AuthControls + TopNav/設定 配線、128 green) → ✅ 本番デプロイ済 (2026-06-17)。Clerk production Google OAuth はユーザー設定済 (clerk.time-budget.givers.work 解決確認)
+- 次の一手 (user 実ブラウザ検証): 本番でサインイン押下 → Clerk modal → Google → サインイン成功 + ゲストデータ引き継ぎ を 1 周確認 (aged guest session でも、CF-20260614-001)。agent は対話的 OAuth を踏めないため実ブラウザ検証は user 手番
 <!-- AUTO-GENERATED:END scenario-cursor -->
 
 ## 6. 変更履歴
