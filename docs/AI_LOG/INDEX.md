@@ -14,6 +14,7 @@
 
 | ファイル | 実行日 | コマンド | 対象 | decision 範囲 | 状態 |
 |---|---|---|---|---|---|
+| [D20260617_001_audit_full.md](./D20260617_001_audit_full.md) | 2026-06-17 | /flow:audit --scope=full | 監査 (C1/H2/M2) | D20260617-001 | 完了 |
 | [D20260529_018_wording.md](./D20260529_018_wording.md) | 2026-05-29 | /flow:wording | UI copy | D20260529-053〜054 | 完了 |
 | [D20260529_017_claim_live-feedback.md](./D20260529_017_claim_live-feedback.md) | 2026-05-29 | /flow:claim | C20260529-001 | D20260529-049〜052 | 完了 |
 | [D20260529_016_release.md](./D20260529_016_release.md) | 2026-05-29 | /flow:release | deploy(test) | D20260529-045〜048 | 完了 |
