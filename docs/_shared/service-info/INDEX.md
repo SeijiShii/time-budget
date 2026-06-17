@@ -22,7 +22,7 @@ service-hub 連携用 service-info エンドポイント (O48 v2)。`GET /api/hu
 ## サブフォルダ(改修・バグ修正・クレーム判定履歴)
 | パス | 種別 | issue/slug | 状態 | 概要 | INDEX |
 |---|---|---|---|---|---|
-| (なし) | | | | | |
+| revise_audit048_20260617_v3-summary/ | revise | audit048 | 設計完了→実装待ち | 契約 v3 summary 追従 (AUDIT High) | [INDEX](revise_audit048_20260617_v3-summary/INDEX.md) |
 
 ## 関連
 - 親 concept: `../../concept.md` §6 外部連携
