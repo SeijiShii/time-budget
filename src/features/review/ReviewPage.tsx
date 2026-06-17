@@ -4,6 +4,7 @@ import { api } from "@/lib/api";
 import { rangeFor, type PeriodKey } from "./period";
 import { MoodFace } from "../mood/MoodFace";
 import { SupportButton } from "../support/SupportButton";
+import { ShareButton } from "./ShareButton";
 import { MOOD_LABEL_JA } from "@/types/mood";
 import type { ActivityWithStats } from "@/types/models";
 
@@ -108,6 +109,11 @@ export function ReviewPage() {
                 <ActivityBar key={a.id} a={a} max={max} />
               ))}
           </ul>
+          <div className="mt-5 flex justify-center">
+            <ShareButton
+              summary={`${period === "week" ? "今週" : "今月"}は${fmtMin(data!.overall.totalMin)}記録しました。`}
+            />
+          </div>
         </>
       )}
 
