@@ -355,27 +355,10 @@ db/                    # Drizzle schema + migrations(§1.3.2 _shared/db に対�
 | 2026-05-29 | 外部 AI = 使わない(MVP 外) | wants / 記録集計が主 | §6 | [D20260529-005](./AI_LOG/D20260529_001_concept_initial.md#decisions) |
 | 2026-05-29 | アナリティクス = Vercel Web Analytics(cookieless) | public tip-jar / consent 不要 | §6 §4.3 | [D20260529-006](./AI_LOG/D20260529_001_concept_initial.md#decisions) |
 | 2026-05-29 | デザイン方向 = 遊び心・元気・カラフル | ユーザー明示選択(推奨と異なる) | §1.1 §12.12 | [D20260529-007](./AI_LOG/D20260529_001_concept_initial.md#decisions) |
+| 2026-06-17 | 論点-001 解決: ムード内部値 = -2〜+2(中央=普通=0)、平均は小数算出→最寄り段階アイコン+数値併記(案 A) | feature(time-entry/review)設計 + db schema CHECK 実装済 | §1 _shared/types time-entry review | [D20260617-014](./AI_LOG/D20260617_006_concept_audit-reconcile.md#decisions) |
+| 2026-06-17 | 論点-002 解決: 公開ドメイン名 = `time-budget.givers.work` に確定(コード iconUrl/APP_URL で参照)。※ 実際の DNS/配信紐付けは release §3.2 の残工程 | audit drift 是正 / コード実態 | §4.7 promote | [D20260617-015](./AI_LOG/D20260617_006_concept_audit-reconcile.md#decisions) |
 
 ## 8. 未決事項(論点リスト)
-
-### [論点-001] ムード5段階の数値マッピングと平均の見せ方
-- **影響範囲**: _shared/types, time-entry, review
-- **詰めるべき問い**:
-  1. ムード平均をどう計算・表示するか(数値平均? 最頻値? 5段階のどこかに丸める?)
-  2. カラフル路線で5段階をどう視覚化するか(色 / アイコン / 表情)
-- **候補案**:
-  - 案 A: 内部は -2〜+2 の整数、平均は小数で算出 → 表示は最寄りの段階アイコン + 平均値併記 / 利点: 直感的 / 欠点: 平均の意味が曖昧になりうる
-  - 案 B: 5段階を1〜5の整数、平均はそのまま小数表示 / 利点: シンプル / 欠点: 中央が3で家計簿メタファと少しずれる
-- **推奨**: 案 A(-2〜+2、中央=普通=0)。理由: 「良い時間 / 残念な時間」の家計簿メタファ(プラス/マイナス)に最も合う。
-- **判断期限**: feature(time-entry / review)設計時
-- **担当**: 本人 / Claude
-
-### [論点-002] 公開ドメイン(サブドメ)の確定
-- **影響範囲**: §4.7, promote
-- **詰めるべき問い**: 既存ドメインの有無、サブドメ名
-- **推奨**: release Phase 直前(§3.2)で確定。検証は `*.vercel.app`。
-- **判断期限**: release 前
-- **担当**: 本人
 
 ### [論点-003] [SEC-001] 認可漏れ(owner-check): High
 - **status**: `accepted-as-requirement`
