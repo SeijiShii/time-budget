@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "@/lib/api";
 import { clearGuestId } from "@/features/auth/guest";
+import { AuthControls } from "@/features/auth/AuthControls";
 import { SubmitButton } from "@/components/ui/SubmitButton";
 
 /**
@@ -36,6 +37,13 @@ export function AccountPage({
       </Link>
       <h1 className="mt-4 mb-6 text-2xl font-extrabold">設定</h1>
 
+      <section className="mb-6 rounded-2xl border border-[var(--color-line)] p-5">
+        <h2 className="text-lg font-bold">アカウント</h2>
+        <div className="mt-3">
+          <AuthControls variant="full" />
+        </div>
+      </section>
+
       <section className="rounded-2xl border border-[var(--color-danger,#e5484d)]/40 bg-[var(--color-danger,#e5484d)]/5 p-5">
         <h2 className="text-lg font-bold text-[var(--color-danger,#e5484d)]">
           全データを削除
@@ -52,7 +60,9 @@ export function AccountPage({
             onChange={(e) => setAcknowledged(e.target.checked)}
             className="mt-0.5"
           />
-          <span>すべてのデータが削除され、元に戻せないことを理解しました。</span>
+          <span>
+            すべてのデータが削除され、元に戻せないことを理解しました。
+          </span>
         </label>
 
         <SubmitButton
@@ -65,7 +75,10 @@ export function AccountPage({
         </SubmitButton>
 
         {error && (
-          <p role="alert" className="mt-3 text-sm text-[var(--color-danger,#e5484d)]">
+          <p
+            role="alert"
+            className="mt-3 text-sm text-[var(--color-danger,#e5484d)]"
+          >
             {error}
           </p>
         )}

@@ -8,6 +8,7 @@ import {
 import { HomePage } from "./features/home/HomePage";
 import { ReviewPage } from "./features/review/ReviewPage";
 import { AccountPage } from "./features/account/AccountPage";
+import { AuthControls } from "./features/auth/AuthControls";
 
 function TopNav() {
   const cls = ({ isActive }: { isActive: boolean }) =>
@@ -20,14 +21,17 @@ function TopNav() {
       <span className="text-lg font-extrabold text-[var(--color-primary)]">
         時間の家計簿
       </span>
-      <nav className="flex gap-1">
-        <NavLink to="/" className={cls} end>
-          記録
-        </NavLink>
-        <NavLink to="/review" className={cls}>
-          ふりかえり
-        </NavLink>
-      </nav>
+      <div className="flex items-center gap-2">
+        <nav className="flex gap-1">
+          <NavLink to="/" className={cls} end>
+            記録
+          </NavLink>
+          <NavLink to="/review" className={cls}>
+            ふりかえり
+          </NavLink>
+        </nav>
+        <AuthControls />
+      </div>
     </header>
   );
 }
