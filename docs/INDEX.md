@@ -14,7 +14,7 @@
 ## 機能フォルダ
 | 優先度 | 基盤 | フォルダ | 状態 | 設計完了 | 改修件数 | バグ修正件数 | クレーム件数 | INDEX |
 |---|---|---|---|---|---|---|---|---|
-| 2 | ❌ | [legal](./legal/) | 実装完了 | ✅ | 0 | 0 | 0 | [INDEX](./legal/INDEX.md) |
+| 2 | ❌ | [legal](./legal/) | 実装完了 | ✅ | 1 | 0 | 0 | [INDEX](./legal/INDEX.md) |
 | 3 | ❌ | [activity](./activity/) | 実装完了 | ✅ | 0 | 0 | 0 | [INDEX](./activity/INDEX.md) |
 | 4 | ❌ | [time-entry](./time-entry/) | 実装完了 | ✅ | 0 | 0 | 0 | [INDEX](./time-entry/INDEX.md) |
 | 4 | ❌ | [support](./support/) | 実装完了 | ✅ | 0 | 0 | 0 | [INDEX](./support/INDEX.md) |

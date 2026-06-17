@@ -22,7 +22,7 @@
 ## サブフォルダ(改修・バグ修正・クレーム判定履歴)
 | パス | 種別 | issue/slug | 状態 | 概要 | INDEX |
 |---|---|---|---|---|---|
-| (なし) | | | | | |
+| revise_audit001_20260617_self-service-deletion/ | revise | audit001 | 設計完了→実装待ち | アプリ内セルフサービス全データ削除 + プラポリ整合 (AUDIT Critical) | [INDEX](revise_audit001_20260617_self-service-deletion/INDEX.md) |
 
 ## 関連
 - 親 concept: `../concept.md` §1.3.1 legal 行
