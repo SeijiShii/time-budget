@@ -63,16 +63,21 @@
 ## 5. 現在地カーソル
 
 <!-- AUTO-GENERATED:BEGIN scenario-cursor -->
-- 現在フェーズ: Phase 4 公開準備 → 初回デプロイ完了(test モード)
-- 公開 URL: https://time-budget-two.vercel.app (production, test モード, 実課金なし)
-- 検証済: 本番スモーク green(O51 関数起動 / O22 guest 認証 / POST→GET 本番 Neon 往復)
-- 最終更新セッション: D20260529_016_release
-- 完了フェーズ: [Phase 1,1.5,2,3 + 初回 deploy(test)]
-- 残 (Class C/B, user 必要):
-  1. ドメイン/サブドメ決定 (§3.2, Clerk production は本番ドメイン要 CF-005)
+- 現在フェーズ: Phase 4 公開準備 → 初回デプロイ完了(test モード) + audit drift 全是正
+- 公開 URL: https://time-budget-two.vercel.app (production, test モード, 実課金なし) / ドメイン名は time-budget.givers.work に確定 (DNS 紐付けは未)
+- 検証済: 本番スモーク green(O51 / O22 guest / Neon 往復)、全 124 unit green + tsc clean
+- 最終更新セッション: D20260617_006/007 (/flow:auto audit drift シューティング)
+- 完了フェーズ: [Phase 1,1.5,2,3 + 初回 deploy(test) + AUDIT_20260617 の Critical/High/Medium 全 closed]
+- 本セッション成果 (Phase 4 公開準備の no-key Class A 完了):
+  - O12×O22 アプリ内セルフサービス全データ削除 (/settings + DELETE /api/account) 実装 + プラポリ整合
+  - O48 service-info v3 summary 追従 / O62 Footer showcase back-link / O31 ふりかえりシェア導線
+  - 論点-001/002 を §7 へ移動 / 新規攻撃面 secure L1 = 0 findings
+- 残 (Class C/B, user 必要 = Release gate P4.7):
+  1. ドメイン DNS 紐付け: time-budget.givers.work を Vercel に設定 (§3.2, Clerk production は本番ドメイン要 CF-005)
   2. live 化: Stripe live + Clerk production + 実課金疎通 (B-4)
-  3. promote 告知文生成 (告知 URL=サブドメ確定後, CF-008)
-- 次の推奨: ドメイン決定 → /flow:release で live 化 → /flow:promote
+  3. release-pre full audit (最新 HEAD で 1 回) → デプロイ (Class B)
+  4. promote は 2026-06-08 に告知文生成済 (docs/marketing/)、告知 URL 確定後に投稿
+- 次の推奨: /flow:release で live 化 (release-pre full audit + 実キー FILL + 実機確認 + デプロイを内包)
 <!-- AUTO-GENERATED:END scenario-cursor -->
 
 ## 6. 変更履歴
