@@ -18,7 +18,8 @@
 ## サブフォルダ(改修・バグ修正・クレーム判定履歴)
 | パス | 種別 | issue/slug | 状態 | 概要 | INDEX |
 |---|---|---|---|---|---|
-| (なし) | | | | | |
+| fix_C20260617-001_20260617_neon-http-transaction/ | fix | C20260617-001 | 修正完了→本番反映 | neon-http transaction 非対応で削除/linkGuest 失敗 → 逐次クエリ化 | [INDEX](fix_C20260617-001_20260617_neon-http-transaction/) |
+| claim_C20260617-002_20260617_google-signin/ | claim | C20260617-002 | 判定完了→revise | Google サインインなし = サインイン UI 未実装 (仕様検討漏れ) | [INDEX](claim_C20260617-002_20260617_google-signin/INDEX.md) |
 
 ## 関連
 - 親 concept: `../concept.md` §1.3.2 _shared/auth 行
