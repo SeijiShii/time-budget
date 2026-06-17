@@ -63,21 +63,18 @@
 ## 5. 現在地カーソル
 
 <!-- AUTO-GENERATED:BEGIN scenario-cursor -->
-- 現在フェーズ: Phase 4 公開準備 → 初回デプロイ完了(test モード) + audit drift 全是正
-- 公開 URL: https://time-budget-two.vercel.app (production, test モード, 実課金なし) / ドメイン名は time-budget.givers.work に確定 (DNS 紐付けは未)
-- 検証済: 本番スモーク green(O51 / O22 guest / Neon 往復)、全 124 unit green + tsc clean
-- 最終更新セッション: D20260617_006/007 (/flow:auto audit drift シューティング)
-- 完了フェーズ: [Phase 1,1.5,2,3 + 初回 deploy(test) + AUDIT_20260617 の Critical/High/Medium 全 closed]
-- 本セッション成果 (Phase 4 公開準備の no-key Class A 完了):
-  - O12×O22 アプリ内セルフサービス全データ削除 (/settings + DELETE /api/account) 実装 + プラポリ整合
-  - O48 service-info v3 summary 追従 / O62 Footer showcase back-link / O31 ふりかえりシェア導線
-  - 論点-001/002 を §7 へ移動 / 新規攻撃面 secure L1 = 0 findings
-- 残 (Class C/B, user 必要 = Release gate P4.7):
-  1. ドメイン DNS 紐付け: time-budget.givers.work を Vercel に設定 (§3.2, Clerk production は本番ドメイン要 CF-005)
-  2. live 化: Stripe live + Clerk production + 実課金疎通 (B-4)
-  3. release-pre full audit (最新 HEAD で 1 回) → デプロイ (Class B)
-  4. promote は 2026-06-08 に告知文生成済 (docs/marketing/)、告知 URL 確定後に投稿
-- 次の推奨: /flow:release で live 化 (release-pre full audit + 実キー FILL + 実機確認 + デプロイを内包)
+- 現在フェーズ: Phase 5 公開後運用 → 本番 live 稼働中 (audit drift 全是正、未デプロイ改修あり)
+- 公開 URL: **https://time-budget.givers.work** (独自サブドメイン、Vercel CNAME 紐付け済 DNS 解決 OK)
+- live 化判定 (§1.0 SoT): **live 化済** — `.env.production.local` (2026-06-08) に Clerk `sk_live_`/`pk_live_` + Stripe `sk_live_` + `whsec_` + DATABASE_URL + HUB secret 全設定済。Clerk production instance。**SCENARIO 旧記述「test モード/DNS 未」は stale だった (CF-20260528-011: 実 env が SoT)**
+- 検証済: 全 124 unit green + tsc clean、release-pre full audit (AUDIT_20260617_1634) = Critical/High/Medium 0
+- 最終更新セッション: D20260617_009 (/flow:release、live 状態訂正)
+- 完了: [Phase 1-4 + live 化 + 独自ドメイン + AUDIT_20260617 の全 finding closed]
+- 本セッション成果 (未デプロイ): O12×O22 セルフ削除 (/settings + DELETE /api/account) / O48 service-info v3 summary / O62 Footer back-link / O31 share / 論点-001/002 §7 移動 / secure L1 0 findings
+- 残 (Class B):
+  1. **本セッション 13 commits を本番へ再デプロイ** (現 prod は 2026-06-08 版、account 削除等が未反映) — §1.0c で preview 先行 or prod 直行を選択
+  2. (再デプロイ後) post-deploy スモーク: 削除フロー / service-info v3 summary / 課金 webhook 疎通
+- promote: 2026-06-08 告知文生成済 (docs/marketing/)、告知 URL = time-budget.givers.work
+- 次の推奨: 本セッションの改修を本番へ再デプロイ (data 系=削除 endpoint 含むため preview 先行を推奨)
 <!-- AUTO-GENERATED:END scenario-cursor -->
 
 ## 6. 変更履歴
