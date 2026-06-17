@@ -14,10 +14,12 @@ export interface Metric {
   unit?: string;
 }
 
-/** service-hub 連携 service-info 契約 (O48 v2 = favicon-projection)。 */
+/** service-hub 連携 service-info 契約 (O48 v3 = + showcase summary)。 */
 export interface ServiceInfo {
-  schemaVersion: 2;
+  schemaVersion: 3;
   service: "time-budget";
+  /** showcase (givers.work) のサービス一覧に出す自己申告の短文紹介 (O38 一般向け)。 */
+  summary: string;
   status: "ok" | "degraded" | "down";
   version?: string;
   iconUrl?: string;
@@ -28,6 +30,9 @@ export interface ServiceInfo {
 
 // spec-review R2: runtime で package.json を読まずビルド定数で持つ。
 export const SERVICE_VERSION = "0.1.0";
+// O48 v3 summary: concept §1 主要 UC から自己申告 (O38 一般向け、技術用語 NG)。
+const SERVICE_SUMMARY =
+  "やったこと・かかった時間・そのときの気分を記録して、活動ごとに何にどれだけ時間を使い、どんな気分だったかをふりかえれる、時間の家計簿アプリ。";
 const ICON_URL = "https://time-budget.givers.work/favicon.svg";
 const TIP_YEN = 100; // concept §1.1 #5: tip-jar は ¥100 固定
 const MAU_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
@@ -126,8 +131,9 @@ export async function collectServiceInfo(
   ];
 
   return {
-    schemaVersion: 2,
+    schemaVersion: 3,
     service: "time-budget",
+    summary: SERVICE_SUMMARY,
     status: failed.length > 0 ? "degraded" : "ok",
     version: SERVICE_VERSION,
     iconUrl: ICON_URL,

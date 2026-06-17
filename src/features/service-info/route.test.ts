@@ -49,7 +49,7 @@ describe("handleHubServiceInfo", () => {
     expect(r?.status).toBe(200);
     const body = r?.body as ServiceInfo;
     expect(body.service).toBe("time-budget");
-    expect(body.schemaVersion).toBe(2);
+    expect(body.schemaVersion).toBe(3);
     expect(Array.isArray(body.metrics)).toBe(true);
   });
 
@@ -72,12 +72,18 @@ describe("handleHubServiceInfo", () => {
   });
 
   it("U8: secret 不一致 → 401", async () => {
-    const r = await handleHubServiceInfo({ ...base(), authHeader: "Bearer wrong" });
+    const r = await handleHubServiceInfo({
+      ...base(),
+      authHeader: "Bearer wrong",
+    });
     expect(r?.status).toBe(401);
   });
 
   it("U9: expectedSecret 未設定 (env 欠落) → 401 (fail-safe)", async () => {
-    const r = await handleHubServiceInfo({ ...base(), expectedSecret: undefined });
+    const r = await handleHubServiceInfo({
+      ...base(),
+      expectedSecret: undefined,
+    });
     expect(r?.status).toBe(401);
   });
 

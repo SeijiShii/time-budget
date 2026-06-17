@@ -91,10 +91,20 @@ describe("collectServiceInfo", () => {
 
   it("U3: 固定フィールド (schemaVersion/service/iconUrl/version)", async () => {
     const info = await collectServiceInfo(db, { now: NOW });
-    expect(info.schemaVersion).toBe(2);
+    expect(info.schemaVersion).toBe(3);
     expect(info.service).toBe("time-budget");
     expect(info.iconUrl).toBe("https://time-budget.givers.work/favicon.svg");
     expect(info.version).toBe("0.1.0");
+  });
+
+  it("U17-U19: v3 summary は非空かつ一般向け (O38 技術用語なし)", async () => {
+    const info = await collectServiceInfo(db, { now: NOW });
+    expect(typeof info.summary).toBe("string");
+    expect(info.summary.length).toBeGreaterThan(10);
+    // O38: 技術用語を含まない
+    expect(info.summary).not.toMatch(
+      /schemaVersion|API|SQL|JSON|endpoint|DB|データベース/i,
+    );
   });
 
   it("U4: generatedAt は注入した now の ISO", async () => {
