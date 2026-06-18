@@ -388,11 +388,13 @@ db/                    # Drizzle schema + migrations(§1.3.2 _shared/db に対�
 - **L1 レポート**: `./SECURITY_REVIEW_20260529.md#sec-003`
 
 ### [論点-006] [SEC-004] 秘密情報(VITE_ プレフィックス): Medium
-- **status**: `open`
+- **status**: `resolved`
+- **status 履歴**: 2026-05-29 secure --scope=concept で検出 → 2026-06-18 ビルド成果物 secret grep を実施し漏洩なしを確認 → resolved
 - **影響範囲**: §3 NFR, §4.5
 - **観点 ID**: O25_secrets_management / **severity**: Medium
 - **検出根拠**: 概ね対応済(.gitignore / .env 規約)。残課題は VITE_ に Secret Key を置かない徹底。
 - **推奨**: §3.X NFR に明記済。release 前にビルド成果物 secret grep。
+- **解消状況 (2026-06-18 /flow:auto ビルド成果物 grep)**: `dist/` を走査 — サーバ秘密 (`sk_live_`/`sk_test_`/`whsec_` / `CLERK_SECRET_KEY`/`STRIPE_SECRET_KEY`/`DATABASE_URL`/`HUB_SERVICE_INFO_SECRET` / postgres 接続文字列) は**バンドルに一切混入なし**。クライアントに出るのは `pk_live_` (Clerk publishable、VITE_ プレフィックスで意図的に client-safe) のみ。Secret Key の VITE_ 流出なしを確認
 - **L1 レポート**: `./SECURITY_REVIEW_20260529.md#sec-004`
 
 ### [論点-007] [SEC-005] レート制限 / webhook 署名検証: Medium
