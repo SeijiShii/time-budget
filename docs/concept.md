@@ -396,11 +396,16 @@ db/                    # Drizzle schema + migrations(§1.3.2 _shared/db に対�
 - **L1 レポート**: `./SECURITY_REVIEW_20260529.md#sec-004`
 
 ### [論点-007] [SEC-005] レート制限 / webhook 署名検証: Medium
-- **status**: `open`
+- **status**: `accepted-as-requirement`
+- **status 履歴**: 2026-05-29 secure --scope=concept で検出 → 2026-06-18 推奨条件の充足を確認し accepted-as-requirement へ遷移
 - **影響範囲**: §3 NFR, support
 - **観点 ID**: O27_rate_limit_scope / **severity**: Medium
 - **検出根拠**: 公開エンドポイント(checkout / webhook)のレート制限・署名検証が未設計
 - **推奨**: Stripe Webhook 署名検証必須、checkout は認証ユーザーのみ。実装フェーズで判断。
+- **解消状況 (2026-06-18 /flow:auto + ユーザー確認)**:
+  - ✅ **webhook 署名検証**: `api/support/webhook.ts` で raw body 保持 + `stripeProvider.verifyWebhook` (`constructEvent` → `WebhookSignatureError`)。O64 3状態充足 (invalid sig→400 / irrelevant event→204 ack / `checkout.session.completed`→冪等 insert→204)。**本番 Stripe からの ping 疎通履歴あり (ユーザー確認済)**
+  - ✅ **checkout 認証**: `requireUserId` + supportService `requireSignedIn` = 認証ユーザーのみ (ゲストは AuthRequired)
+  - ⚠️ 残 (受容): 明示的 per-IP throttle は未実装。checkout が auth-gated + 単一ユーザー個人ツール MVP のため濫用リスク低、Medium として受容
 - **L1 レポート**: `./SECURITY_REVIEW_20260529.md#sec-005`
 
 ## 9. 法務・コンプライアンス書類
