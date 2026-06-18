@@ -39,7 +39,7 @@
     "@types/react": "^19.2.15",
     "@types/react-dom": "^19.2.3",
     "@vercel/node": "^5.8.8",
-    "@vitejs/plugin-react": "^4.7.0",
+    "@vitejs/plugin-react": "^6.0.2",
     "drizzle-kit": "^0.31.10",
     "happy-dom": "^20.9.0",
     "jsdom": "^27.0.1",
